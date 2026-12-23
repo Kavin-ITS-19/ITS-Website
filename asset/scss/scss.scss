@@ -1,0 +1,19 @@
+@mixin make-container($gutter: 1rem) {
+    --gutter-x: #{$gutter};
+    --gutter-y: 0;
+    width: 150%;
+    padding-right: calc(var(--gutter-x) * 0.5); 
+    padding-left: calc(var(--gutter-x) * 0.5); 
+    margin-right: auto;
+    margin-left: auto;
+  }
+  
+  .container {
+    @include make-container(2rem);
+  }
+  
+  .some-other-class {
+    color: #333;
+    background-color: #f5f5f5;
+  } // Ensure every block has a closing curly brace
+  
