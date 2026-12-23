@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our CEO </title>
+  <meta name="description" content="Meet Mr. S. Ranjith Kumar, Founder & CEO of Ilan Tech Solutions Pvt. Ltd. — a visionary leader driving digital transformation across India.">
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo/blue_its_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+  --bg:#f7efea;
+  --bg2:#efe2da;
+  --bg3:#ebddd3;
+  --surface:#fbf8f5;
+  --surface2:#f7efea;
+  --teal:#2563eb;
+  --teal-dim:#1d4ed8;
+  --teal-glow:rgba(37,99,235,0.08);
+  --amber:#f59e0b;
+  --amber-glow:rgba(245,158,11,0.10);
+  --white:#2c2018;
+  --offwhite:#332419;
+  --text:#6e5a4e;
+  --muted:#a9938a;
+  --border:rgba(60,40,28,0.12);
+  --border2:rgba(37,99,235,0.25);
+}
+ 
+/* ---------- STEP 2 — light-theme hardcoded-hex overrides ---------- */
+[data-theme="light"] #site-header{background:rgba(251,248,245,0.95)}
+[data-theme="light"] .hero-bg{background:linear-gradient(120deg,#fdf8f5 0%,#f7efea 50%,#f2e3da 100%)}
+[data-theme="light"] .stats-band{background:rgba(251,248,245,0.92)}
+[data-theme="light"] .card-photo-section{background:linear-gradient(160deg,#fbf3ec 0%,#f2e0d4 100%)}
+[data-theme="light"] .photo-ring-inner{background:#f2e0d4}
+[data-theme="light"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="light"] .quote-block{background:linear-gradient(135deg,rgba(37,99,235,0.05) 0%,rgba(245,158,11,0.04) 100%);border-color:rgba(37,99,235,0.18)}
+ 
+/* ---------- STEP 3 — dark theme palette ---------- */
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --bg2:#0f0f18;
+  --bg3:#141420;
+  --surface:#1a1a2e;
+  --surface2:#1f1f35;
+  --teal:#00d4b8;
+  --teal-dim:#00a896;
+  --teal-glow:rgba(0,212,184,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --white:#ffffff;
+  --offwhite:#e8eaf0;
+  --text:#b8bcd0;
+  --muted:#6b7094;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(0,212,184,0.2);
+}
+ 
+/* ---------- STEP 4 — dark-theme hardcoded-hex overrides ---------- */
+[data-theme="dark"] body::before{background-image:linear-gradient(rgba(0,212,184,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,0.04) 1px,transparent 1px)}
+[data-theme="dark"] #site-header{background:rgba(10,10,15,0.92)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(120deg,#0a0a0f 0%,#0f0f18 50%,#0d1a2e 100%)}
+[data-theme="dark"] .hero-bg::before{background-image:radial-gradient(circle,rgba(0,212,184,0.08) 1px,transparent 1px)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(135deg,transparent 40%,rgba(0,212,184,0.05) 40%)}
+[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(0,212,184,0.14) 0%,transparent 65%)}
+[data-theme="dark"] .hero-glow2{background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%)}
+[data-theme="dark"] .stats-band{background:rgba(15,15,24,0.92)}
+[data-theme="dark"] .card-photo-section{background:linear-gradient(160deg,#13131f 0%,#0d1a2e 100%)}
+[data-theme="dark"] .card-photo-section::before{background-image:radial-gradient(circle,rgba(0,212,184,0.10) 1px,transparent 1px)}
+[data-theme="dark"] .card-photo-section::after{border-color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .photo-ring-inner{background:#13131f}
+[data-theme="dark"] .ceo-photo{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="dark"] .quote-block{background:linear-gradient(135deg,rgba(0,212,184,0.08) 0%,rgba(245,166,35,0.05) 100%);border-color:rgba(0,212,184,0.22)}
+[data-theme="dark"] .quote-block::before{color:rgba(0,212,184,0.10)}
+[data-theme="dark"] .value-card:hover{background:var(--surface2)}
+[data-theme="dark"] .social-icon{background:var(--bg2)}
+[data-theme="dark"] .social-icon:hover{background:var(--teal-glow);border-color:var(--teal);color:var(--teal)}
+[data-theme="dark"] .site-footer{background:#06060a}
+[data-theme="dark"] .footer-brand span{color:#8b95b2}
+ [data-theme="dark"] .footer-links a:hover{color:#5eead4}
+.footer-links{display:flex;gap:16px;margin-top:4px}
+.footer-links a{font-size:12px;color:#6b7094;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#93c5fd}
+/* ---------- STEP 5 — theme toggle switch ---------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;
+  width:54px;height:28px;border-radius:30px;
+  background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;padding:0;flex-shrink:0;margin-left:10px;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.theme-toggle:hover{border-color:var(--border2)}
+.theme-toggle .tt-track-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);transition:opacity .25s ease}
+.theme-toggle .tt-track-icon.ti-sun{left:7px}
+.theme-toggle .tt-track-icon.ti-moon{right:7px}
+.theme-toggle .tt-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease;
+  z-index:1;
+}
+[data-theme="dark"] .theme-toggle{background:var(--teal)}
+[data-theme="dark"] .theme-toggle .tt-thumb{transform:translateX(26px);color:var(--teal)}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-sun{opacity:0}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-moon{opacity:1}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-sun{opacity:1;color:rgba(255,255,255,.85)}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-moon{opacity:0}
+ 
+/* ---------- STEP 6 — smooth transitions ---------- */
+body,#site-header,.hero-bg,.stats-band,.profile-card,.card-photo-section,
+.value-card,.quote-block,.site-footer,.social-icon{
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--offwhite);
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 30s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(26,31,54,0.08);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img { height: 38px; width: auto; object-fit: contain; }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .logo-text:hover { color: var(--teal); }
+    .header-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+    .back-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--teal);
+      text-decoration: none;
+      padding: 8px 18px;
+      border: 1.5px solid var(--border2);
+      border-radius: 6px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .back-btn i { font-size: 14px; transition: transform 0.25s ease; }
+    .back-btn:hover {
+      background: var(--teal-glow);
+      border-color: var(--teal);
+      color: var(--teal-dim);
+    }
+    .back-btn:hover i { transform: translateX(-4px); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      margin-top: 68px;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, #eef4ff 0%, #f5f7fa 50%, #e8f0fe 100%);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: .6;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -5%;
+      width: 55%;
+      height: 160%;
+      background: linear-gradient(135deg, transparent 40%, rgba(37,99,235,0.04) 40%);
+      clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      top: -60px; right: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 65%);
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    .hero-glow2 {
+      position: absolute;
+      bottom: -100px; left: 10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%);
+      pointer-events: none;
+      animation: glowPulse 9s 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100%{opacity:1;transform:scale(1)}
+      50%{opacity:.65;transform:scale(1.08)}
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px 72px;
+    }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  margin-left: 115px;
+  /* justify-content: center; */
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  /* margin: 0 auto 18px; */
+  opacity: 0;
+  animation: fadeSlideUp 0.7s 0.1s ease forwards;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after { content: ''; width: 28px; height: 2px; background: var(--teal); flex-shrink: 0; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      max-width: 680px;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s 0.2s ease forwards;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--teal);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 4px;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      border-radius: 2px;
+    }
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 400;
+      max-width: 520px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s 0.35s ease forwards;
+    }
+    .hero-divider {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeSlideUp 0.6s 0.45s ease forwards;
+    }
+    .hero-divider span {
+      width: 50px; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      border-radius: 2px;
+    }
+    .hero-divider small {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* STATS BAND */
+    .stats-band {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(26,31,54,0.06);
+    }
+    .stats-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 32px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:nth-child(1){animation-delay:.1s}
+    .stat-item:nth-child(2){animation-delay:.2s}
+    .stat-item:nth-child(3){animation-delay:.3s}
+    .stat-item:nth-child(4){animation-delay:.4s}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* MAIN LAYOUT */
+    .main-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px 100px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* ── PROFILE CARD (redesigned) ── */
+    .profile-card {
+      position: sticky;
+      top: 88px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 40px rgba(26,31,54,0.10), 0 0 0 1px rgba(37,99,235,0.04);
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.3s ease forwards;
+    }
+
+    /* Top accent bar */
+    .card-accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+    }
+
+    /* Photo section — flat, no arch */
+    .card-photo-section {
+      background: linear-gradient(160deg, #eef4ff 0%, #dde9fb 100%);
+      padding: 36px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle geometric decoration — dots pattern */
+    .card-photo-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    /* Faint circle accent top-right */
+    .card-photo-section::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(37,99,235,0.14);
+      pointer-events: none;
+    }
+
+    /* Photo ring */
+    .photo-ring {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding: 3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0deg, var(--amber) 120deg, var(--teal) 240deg, var(--amber) 360deg);
+    }
+    .photo-ring-inner {
+      padding: 3px;
+      border-radius: 50%;
+      background: #dde9fb;
+    }
+    .ceo-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .ceo-photo-placeholder {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ceo-photo-placeholder i { font-size: 52px; color: var(--muted); }
+    .ceo-photo-placeholder span { font-size: 10px; letter-spacing: 2px; color: var(--muted); }
+
+    /* Name/role overlay badge below photo */
+    .card-photo-label {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .card-photo-label .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .card-photo-label .card-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    /* Body below photo section */
+    .card-body {
+      padding: 22px 26px 28px;
+    }
+
+    .card-company-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .card-company-row i {
+      font-size: 13px;
+      color: var(--amber);
+    }
+    .card-company-row span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-sep {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .ctag {
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border2);
+      color: var(--teal);
+      background: var(--teal-glow);
+    }
+
+    .card-socials-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      margin-left: 95px;
+
+    }
+    .card-socials {
+      display: flex;
+      gap: 10px;
+      margin-left: 90px;
+    }
+    .social-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+    .social-icon:hover {
+      background: var(--teal-glow);
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+    }
+
+    /* RIGHT CONTENT */
+    .right-content {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.45s ease forwards;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .sec-label::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--teal);
+      border-radius: 1px;
+    }
+
+    .sec-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .sec-body p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--text);
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+    .sec-body p strong { color: var(--offwhite); font-weight: 600; }
+
+    .content-divider {
+      margin: 40px 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border2), transparent);
+    }
+
+    .quote-block {
+      position: relative;
+      margin: 40px 0;
+      padding: 36px 40px 36px 56px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.05) 0%, rgba(245,158,11,0.03) 100%);
+      border: 1px solid rgba(37,99,235,0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.06);
+    }
+    .quote-block::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 140px;
+      color: rgba(37,99,235,0.07);
+      position: absolute;
+      top: -20px; left: 10px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-block::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 4px;
+      background: linear-gradient(180deg, var(--teal), var(--amber));
+      border-radius: 2px;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--offwhite);
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      margin: 0;
+    }
+    .quote-attr {
+      margin-top: 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .value-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      box-shadow: 0 1px 6px rgba(26,31,54,0.05);
+    }
+    .value-card:hover {
+      border-color: rgba(37,99,235,0.28);
+      background: var(--surface2);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(37,99,235,0.10);
+    }
+    .value-icon {
+      width: 38px; height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--teal-glow);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-size: 17px;
+    }
+    .value-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+    .value-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background: #1a1f36;
+      border-top: none;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-brand img { height: 30px; }
+    .footer-brand span {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #8b95b2;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: #6b7094;
+    }
+    .footer-copy a { color: #93c5fd; text-decoration: none; }
+    .footer-copy a:hover { text-decoration: underline; }
+    .footer-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #6b7094;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1024px) {
+      .main-content { grid-template-columns: 300px 1fr; gap: 40px; padding: 60px 24px 80px; }
+    }
+    @media (max-width: 860px) {
+      .main-content { grid-template-columns: 1fr; gap: 40px; padding: 48px 20px 72px; }
+      .profile-card { position: static; max-width: 380px; margin: 0 auto; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .header-inner { padding: 0 16px; }
+      .back-btn span { display: none; }
+      .hero-inner { padding: 60px 20px 52px; }
+      .quote-block { padding: 28px 24px 28px 40px; }
+      .site-footer { flex-direction: column; text-align: center; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <img src="assets/img/Logo/ITS-10.png" alt="Ilan Tech Solutions" class="logo-img" 
+           id="navbar-logo" onerror="this.style.display='none'">
+      <a href="index.html" class="logo-text">Ilan Tech Solutions</a>
+      <!-- <div class="header-dot"></div> -->
+      <a href="index.html" class="back-btn">
+        <i class="bi bi-arrow-left"></i>
+        <span>Back to Home</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+  <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+  <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+  <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Leadership &amp; Vision</div>
+      <h1>The Mind Behind<br><em>Ilan Tech Solutions</em></h1>
+      <p class="hero-sub">
+        A story of grit, purpose, and the relentless pursuit of building something
+        meaningful — for people, by people.
+      </p>
+      <div class="hero-divider">
+        <span></span>
+        <small>Founder &amp; CEO Profile</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">2022</div>
+        <div class="stat-label">Year Founded</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years of Impact</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Core Services</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">People-First</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- LEFT: Profile Card -->
+    <div class="profile-card">
+
+      <!-- Top gradient accent bar -->
+      <div class="card-accent-bar"></div>
+
+      <!-- Photo section — clean flat background, no arch -->
+      <div class="card-photo-section">
+        <div class="photo-ring">
+          <div class="photo-ring-inner">
+            <img
+              src="assets/images/Ranjith.JPG"
+              alt="Mr. S. Ranjith Kumar"
+              class="ceo-photo"
+              onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+            >
+            <div class="ceo-photo-placeholder" id="photo-fallback" style="display:none;">
+              <i class="bi bi-person-fill"></i>
+              <span>PHOTO</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-photo-label">
+          <div class="card-name">S. Ranjith Kumar</div>
+          <div class="card-role">Founder &amp; CEO</div>
+        </div>
+      </div>
+
+      <!-- Card body -->
+      <div class="card-body">
+        <div class="card-company-row">
+          <i class="bi bi-building-fill"></i>
+          <span>Ilan Tech Solutions Pvt. Ltd.</span>
+        </div>
+        <div class="card-sep"></div>
+        <div class="card-tags">
+          <span class="ctag">Visionary Leader</span>
+          <span class="ctag">Tech Entrepreneur</span>
+          <span class="ctag">Community Builder</span>
+        </div>
+        <div class="card-socials-label">Connect</div>
+        <div class="card-socials">
+          <a href="https://www.linkedin.com/in/ranjith-kumar-35039792/"
+            class="social-icon"
+            target="_blank"
+            title="LinkedIn"
+            aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <!-- <a href="https://x.com/yourusername"
+            class="social-icon"
+            target="_blank"
+            title="X / Twitter"
+            aria-label="X / Twitter">
+            <i class="bi bi-twitter-x"></i>
+          </a> -->
+          <a href="mailto:info@ilantechsolutions.com"
+            class="social-icon"
+            title="Email"
+            aria-label="Email">
+            <i class="bi bi-envelope-fill"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Bio & Content -->
+    <div class="right-content">
+
+      <div class="sec-label">About the Leader</div>
+      <h2 class="sec-heading">Turning Determination Into<br>Digital Excellence</h2>
+      <div class="sec-body">
+        <p>
+          With a powerful vision to <strong>empower communities and create real opportunities</strong>,
+          Mr. S. Ranjith Kumar has been the driving force behind Ilan Tech Solutions' innovative
+          and people-focused approach since the company's founding in 2022.
+        </p>
+        <p>
+          A first-generation entrepreneur with deep roots in purpose-driven leadership,
+          Mr. Ranjith Kumar built his path through <strong>perseverance, strategic thinking,
+          and an uncompromising commitment to excellence</strong>. His journey reflects not just
+          personal ambition, but a broader dedication to lifting others along the way —
+          transforming challenges into stepping stones and vision into lasting impact.
+        </p>
+      </div>
+
+      <div class="quote-block">
+        <p class="quote-text">
+          Empowering even one person to build a better future is worth
+          every obstacle we overcome as a company. Technology is our tool —
+          but people are always our purpose.
+        </p>
+        <div class="quote-attr">— S. Ranjith Kumar, Founder &amp; CEO</div>
+      </div>
+
+      <div class="content-divider"></div>
+
+      <div class="sec-label">Mission &amp; Philosophy</div>
+      <h2 class="sec-heading">Committed to People,<br>Technology &amp; Purpose</h2>
+      <div class="sec-body">
+        <p>
+          Mr. Ranjith Kumar firmly believes in <strong>giving back to society</strong> and is deeply
+          committed to creating meaningful career opportunities for those in need. Under his
+          leadership, Ilan Tech Solutions has delivered quality services across
+          <strong>Oracle EBS, APEX, Fusion, Web Development, and Creative Services</strong>.
+        </p>
+        <p>
+          His customer-centric philosophy, proven methodology, and <strong>employee-oriented
+          approach</strong> have earned the company recognition as a <strong>fast-growing
+          startup</strong> with a loyal client base backed by a team of highly skilled
+          professionals who share his vision.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-lightbulb-fill"></i></div>
+          <div>
+            <div class="value-label">Innovation-First</div>
+            <div class="value-desc">Embracing the latest technology to solve real problems.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <div class="value-label">People-Centric</div>
+            <div class="value-desc">Every decision starts and ends with the human impact.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <div class="value-label">Reliability</div>
+            <div class="value-desc">Consistent delivery that clients can always count on.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div>
+            <div class="value-label">Continuous Growth</div>
+            <div class="value-desc">Always learning, always improving, never settling.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-heart-fill"></i></div>
+          <div>
+            <div class="value-label">Community Impact</div>
+            <div class="value-desc">Creating opportunities for those who need them most.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="bi bi-star-fill"></i></div>
+          <div>
+            <div class="value-label">Integrity</div>
+            <div class="value-desc">Honesty and ethics at the core of everything we do.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/img/Logo/ITS-01.png" alt="ITS Logo" onerror="this.style.display='none'">
+      <span>Ilan Tech Solutions</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 <a href="index.html">Ilan Tech Solutions Pvt. Ltd.</a> &nbsp;&middot;&nbsp; All Rights Reserved
+       <div class="footer-links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-tag">Theni, India</div>
+  </footer>
+<script>
+(function(){
+  var navLogo=document.getElementById('navbar-logo');
+  function updateNavLogo(theme){
+    if(!navLogo) return;
+    navLogo.src = theme==='dark' ? 'assets/img/Logo/ITS-01.png' : 'assets/img/Logo/ITS-10.png';
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme',theme);
+    try{ localStorage.setItem('its-theme',theme); }catch(e){}
+    updateNavLogo(theme);
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+  }
+  var btn=document.getElementById('theme-toggle');
+  if(btn) btn.addEventListener('click',function(){
+    applyTheme(currentTheme()==='dark' ? 'light' : 'dark');
+  });
+  updateNavLogo(currentTheme());
+})();
+</script>
+<!-- <script src="assets/js/cookie-consent.js"></script> -->
+</body>
+</html>

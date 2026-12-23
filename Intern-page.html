@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+    <script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses – Ilan Tech Solutions</title>
+  <meta name="description" content="Explore world-class Oracle, APEX, PHP and Web Development courses at Ilan Tech Solutions. Offline training with expert mentors.">
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo/blue_its_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════
+       DESIGN TOKENS — LIGHT PROFESSIONAL
+    ══════════════════════════════════════ */
+      :root{
+  --bg:#f7efea;
+  --bg2:#efe2da;
+  --bg3:#ebddd3;
+  --surface:#fbf8f5;
+  --surface2:#f7efea;
+  --teal:#2563eb;
+  --teal-dim:#1d4ed8;
+  --teal-glow:rgba(37,99,235,0.08);
+  --amber:#f59e0b;
+  --amber-glow:rgba(245,158,11,0.10);
+  --white:#2c2018;
+  --offwhite:#332419;
+  --text:#6e5a4e;
+  --muted:#a9938a;
+  --border:rgba(60,40,28,0.12);
+  --border2:rgba(37,99,235,0.25);
+}
+ 
+/* ---------- STEP 2 — light-theme hardcoded-hex overrides ---------- */
+[data-theme="light"] #site-header{background:rgba(251,248,245,0.95)}
+[data-theme="light"] .hero-bg{background:linear-gradient(120deg,#fdf8f5 0%,#f7efea 50%,#f2e3da 100%)}
+[data-theme="light"] .stats-band{background:rgba(251,248,245,0.92)}
+[data-theme="light"] .card-photo-section{background:linear-gradient(160deg,#fbf3ec 0%,#f2e0d4 100%)}
+[data-theme="light"] .photo-ring-inner{background:#f2e0d4}
+[data-theme="light"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="light"] .quote-block{background:linear-gradient(135deg,rgba(37,99,235,0.05) 0%,rgba(245,158,11,0.04) 100%);border-color:rgba(37,99,235,0.18)}
+ 
+/* ---------- STEP 3 — dark theme palette ---------- */
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --bg2:#0f0f18;
+  --bg3:#141420;
+  --surface:#1a1a2e;
+  --surface2:#1f1f35;
+  --teal:#00d4b8;
+  --teal-dim:#00a896;
+  --teal-glow:rgba(0,212,184,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --white:#ffffff;
+  --offwhite:#e8eaf0;
+  --text:#b8bcd0;
+  --muted:#6b7094;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(0,212,184,0.2);
+}
+ 
+/* ---------- STEP 4 — dark-theme hardcoded-hex overrides ---------- */
+[data-theme="dark"] body::before{background-image:linear-gradient(rgba(0,212,184,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,0.04) 1px,transparent 1px)}
+[data-theme="dark"] #site-header{background:rgba(10,10,15,0.92)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(120deg,#0a0a0f 0%,#0f0f18 50%,#0d1a2e 100%)}
+[data-theme="dark"] .hero-bg::before{background-image:radial-gradient(circle,rgba(0,212,184,0.08) 1px,transparent 1px)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(135deg,transparent 40%,rgba(0,212,184,0.05) 40%)}
+[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(0,212,184,0.14) 0%,transparent 65%)}
+[data-theme="dark"] .hero-glow2{background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%)}
+[data-theme="dark"] .stats-band{background:rgba(15,15,24,0.92)}
+[data-theme="dark"] .card-photo-section{background:linear-gradient(160deg,#13131f 0%,#0d1a2e 100%)}
+[data-theme="dark"] .card-photo-section::before{background-image:radial-gradient(circle,rgba(0,212,184,0.10) 1px,transparent 1px)}
+[data-theme="dark"] .card-photo-section::after{border-color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .photo-ring-inner{background:#13131f}
+[data-theme="dark"] .ceo-photo{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="dark"] .quote-block{background:linear-gradient(135deg,rgba(0,212,184,0.08) 0%,rgba(245,166,35,0.05) 100%);border-color:rgba(0,212,184,0.22)}
+[data-theme="dark"] .quote-block::before{color:rgba(0,212,184,0.10)}
+[data-theme="dark"] .value-card:hover{background:var(--surface2)}
+[data-theme="dark"] .social-icon{background:var(--bg2)}
+[data-theme="dark"] .social-icon:hover{background:var(--teal-glow);border-color:var(--teal);color:var(--teal)}
+[data-theme="dark"] .site-footer{background:#06060a}
+[data-theme="dark"] .footer-brand span{color:#8b95b2}
+ 
+/* ---------- STEP 5 — theme toggle switch ---------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;
+  width:54px;height:28px;border-radius:30px;
+  background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;padding:0;flex-shrink:0;margin-left:10px;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.theme-toggle:hover{border-color:var(--border2)}
+.theme-toggle .tt-track-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);transition:opacity .25s ease}
+.theme-toggle .tt-track-icon.ti-sun{left:7px}
+.theme-toggle .tt-track-icon.ti-moon{right:7px}
+.theme-toggle .tt-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease;
+  z-index:1;
+}
+[data-theme="dark"] .theme-toggle{background:var(--teal)}
+[data-theme="dark"] .theme-toggle .tt-thumb{transform:translateX(26px);color:var(--teal)}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-sun{opacity:0}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-moon{opacity:1}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-sun{opacity:1;color:rgba(255,255,255,.85)}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-moon{opacity:0}
+ 
+/* ---------- STEP 6 — smooth transitions ---------- */
+body,#site-header,.hero-bg,.stats-band,.profile-card,.card-photo-section,
+.value-card,.quote-block,.site-footer,.social-icon{
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--offwhite);
+      font-family: 'Nunito Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 30s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+
+    /* ══ HEADER ══ */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; height: 68px;
+      display: flex; align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(26,31,54,0.08);
+    }
+    .header-inner {
+      width: 100%; max-width: 1280px;
+      margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-img { height: 38px; width: auto; object-fit: contain; }
+    .logo-text {
+      font-family: 'Syne', sans-serif; font-size: 15px;
+      font-weight: 700; color: var(--white); text-decoration: none;
+    }
+    .logo-text:hover { color: var(--teal); }
+    .header-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+    .header-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; list-style: none; }
+    .header-nav a {
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+      color: var(--text); text-decoration: none; padding: 6px 14px;
+      border-radius: 6px; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .header-nav a:hover { color: var(--teal); background: var(--teal-glow); }
+    .header-nav .nav-cta a { color: var(--teal); border: 1.5px solid var(--border2); }
+    .header-nav .nav-cta a:hover { background: var(--teal-glow); border-color: var(--teal); color: var(--teal-dim); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
+    .nav-dropdown .drop-menu {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 160px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(26,31,54,0.12); z-index: 200;
+    }
+    .nav-dropdown:hover .drop-menu { display: block; }
+    .drop-menu a { display: block; padding: 10px 16px; color: var(--text); font-size: 13px; }
+    .drop-menu a:hover { background: var(--teal-glow); color: var(--teal); }
+
+    .mobile-toggle{
+      display: none; margin-left: auto; background: none;
+      border: none; color: var(--white); font-size: 24px; cursor: pointer; padding: 4px;;min-width:32px;min-height:32px;display:none;align-items:center;justify-content:center}
+    .mobile-nav {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(26,31,54,0.08);
+      z-index: 999; padding: 16px 24px 20px; flex-direction: column; gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600;
+      color: var(--text); text-decoration: none; padding: 10px 14px;
+      border-radius: 8px; transition: all 0.2s;
+    }
+    .mobile-nav a:hover { background: var(--teal-glow); color: var(--teal); }
+    .mobile-nav .mob-cta { margin-top: 8px; background: var(--teal-glow); border: 1px solid var(--border2); color: var(--teal); }
+    @media (max-width: 860px) { .header-nav { display: none; } .mobile-toggle { display: flex; } #theme-toggle{display:none!important;} }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative; margin-top: 68px;
+      overflow: hidden; z-index: 1;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, #eef4ff 0%, #f5f7fa 50%, #e8f0fe 100%);
+    }
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.06) 1px, transparent 1px);
+      background-size: 40px 40px; opacity: .6;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; top: -20%; right: -5%;
+      width: 55%; height: 160%;
+      background: linear-gradient(135deg, transparent 40%, rgba(37,99,235,0.04) 40%);
+      clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .hero-glow {
+      position: absolute; top: -60px; right: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 65%);
+      pointer-events: none; animation: glowPulse 6s ease-in-out infinite;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -80px; left: 5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%);
+      pointer-events: none; animation: glowPulse 9s 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.65;transform:scale(1.08)}
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto;
+      padding: 80px 32px 72px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 3.5px; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 18px; opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+    }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--teal); }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 800; line-height: 1.1; color: var(--white);
+      margin-bottom: 20px; opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero-sub {
+      font-size: 16px; color: var(--text); font-weight: 400;
+      line-height: 1.8; margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.6s 0.3s ease forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.6s 0.4s ease forwards;
+    }
+    .btn-primary-hero {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.5px; color: #ffffff; background: var(--teal);
+      padding: 13px 28px; border-radius: 8px; text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .btn-primary-hero:hover {
+      background: var(--teal-dim); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.30); color: #ffffff;
+    }
+    .btn-secondary-hero {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--white); background: transparent;
+      border: 1.5px solid var(--border); padding: 13px 28px;
+      border-radius: 8px; text-decoration: none; transition: all 0.25s ease;
+    }
+    .btn-secondary-hero:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
+
+    /* hero right — stat cards */
+    .hero-right {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; opacity: 0; animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+    .hero-stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 20px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 1px 6px rgba(26,31,54,0.06);
+    }
+    .hero-stat:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: 0 8px 28px rgba(37,99,235,0.10); }
+    .hero-stat:first-child {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(245,158,11,0.04));
+      border-color: var(--border2);
+    }
+    .hs-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--teal-glow); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 18px; margin-bottom: 12px;
+    }
+    .hs-num {
+      font-family: 'Playfair Display', serif; font-size: 2rem;
+      font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: 4px;
+    }
+    .hs-label {
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ══ COURSES SECTION ══ */
+    .courses-section {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto;
+      padding: 72px 32px 100px;
+    }
+    .section-header {
+      text-align: center; margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+    }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+    }
+    .sec-eyebrow::before, .sec-eyebrow::after { content: ''; width: 24px; height: 2px; background: var(--teal); }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; color: var(--white); margin-bottom: 14px; line-height: 1.2;
+    }
+    .section-header h2 em { font-style: normal; color: var(--teal); }
+    .section-header p {
+      font-size: 15.5px; color: var(--text); font-weight: 400;
+      max-width: 560px; margin: 0 auto; line-height: 1.8;
+    }
+
+    /* ── COURSE GRID ── */
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+    /* ── COURSE CARD ── */
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0; animation: fadeUp 0.5s ease forwards;
+      box-shadow: 0 2px 12px rgba(26,31,54,0.06);
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(37,99,235,0.28);
+      box-shadow: 0 20px 50px rgba(37,99,235,0.12), 0 0 0 1px rgba(37,99,235,0.05);
+    }
+    .course-card:nth-child(1){animation-delay:0.05s}
+    .course-card:nth-child(2){animation-delay:0.12s}
+    .course-card:nth-child(3){animation-delay:0.19s}
+    .course-card:nth-child(4){animation-delay:0.26s}
+    .course-card:nth-child(5){animation-delay:0.33s}
+    .course-card:nth-child(6){animation-delay:0.40s}
+
+    .course-img {
+      position: relative; height: 200px;
+      overflow: hidden; background: var(--bg3);
+    }
+    .course-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s ease; filter: brightness(0.92);
+    }
+    .course-card:hover .course-img img { transform: scale(1.06); filter: brightness(1); }
+    .course-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(37,99,235,0.12) 100%);
+    }
+
+    /* badges on image */
+    .course-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+      background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.35);
+      color: var(--teal); backdrop-filter: blur(8px);
+    }
+    .course-duration {
+      position: absolute; bottom: 14px; right: 14px; z-index: 2;
+      display: flex; align-items: center; gap: 5px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      color: var(--amber); background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px); padding: 5px 10px;
+      border-radius: 20px; border: 1px solid rgba(245,158,11,0.30);
+    }
+
+    /* card body */
+    .course-body { padding: 24px 24px 0; flex: 1; }
+    .course-title {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 700; color: var(--white); margin-bottom: 14px; line-height: 1.3;
+    }
+    .course-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .meta-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text); }
+    .meta-row i {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 13px; flex-shrink: 0;
+    }
+    .meta-row span { font-weight: 400; }
+    .meta-row strong { color: var(--offwhite); font-weight: 600; }
+
+    .course-highlights { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .course-highlights li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text); font-weight: 400;
+    }
+    .course-highlights li::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--teal); flex-shrink: 0;
+    }
+
+    /* card footer */
+    .course-footer {
+      padding: 20px 24px 24px; margin-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .course-mode {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--amber);
+    }
+    .course-mode::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--amber);
+    }
+    .enroll-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.5px; color: #ffffff; background: var(--teal);
+      padding: 10px 20px; border-radius: 8px; text-decoration: none;
+      transition: all 0.25s ease; white-space: nowrap;
+    }
+    .enroll-btn:hover {
+      background: var(--teal-dim); transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.28); color: #ffffff;
+    }
+    .enroll-btn i { font-size: 13px; }
+
+    /* ══ WHY US BAND ══ */
+    .why-band {
+      position: relative; z-index: 2;
+      background: var(--surface);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 64px 32px;
+      box-shadow: 0 2px 12px rgba(26,31,54,0.05);
+    }
+    .why-inner { max-width: 1280px; margin: 0 auto; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+    .why-card {
+      text-align: center; padding: 28px 20px;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--bg2);
+      transition: all 0.25s ease; box-shadow: 0 1px 6px rgba(26,31,54,0.05);
+    }
+    .why-card:hover {
+      border-color: var(--border2); transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(37,99,235,0.10); background: var(--surface2);
+    }
+    .why-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--teal-glow); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 22px; margin: 0 auto 16px;
+    }
+    .why-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .why-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; font-weight: 400; }
+
+    /* ══ CTA BAND ══ */
+    .cta-band {
+      position: relative; z-index: 2;
+      padding: 80px 32px; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.05) 0%, rgba(245,158,11,0.03) 100%);
+    }
+    .cta-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(37,99,235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative; z-index: 2;
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800;
+      color: var(--white); margin-bottom: 16px; line-height: 1.2;
+    }
+    .cta-inner h2 em { font-style: normal; color: var(--teal); }
+    .cta-inner p { font-size: 16px; color: var(--text); font-weight: 400; line-height: 1.8; margin-bottom: 36px; }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ══ FOOTER — dark anchor ══ */
+    .site-footer { position: relative; z-index: 2; background: #1a1f36; border-top: none; }
+    .footer-top {
+      max-width: 1280px; margin: 0 auto;
+      padding: 56px 32px 48px;
+      display: grid; grid-template-columns: 2fr 1.2fr 1.5fr; gap: 48px;
+    }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--amber); margin-bottom: 14px; }
+    .footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-row img { height: 32px; }
+    .footer-desc { font-size: 14px; color: #8b95b2; line-height: 1.8; font-weight: 300; }
+    .footer-col-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
+    .footer-sub-title { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
+    .footer-address { font-size: 13.5px; color: #8b95b2; line-height: 1.9; font-weight: 300; }
+    .footer-address-block { margin-bottom: 20px; }
+    .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .fsoc { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #8b95b2; font-size: 16px; text-decoration: none; transition: all 0.22s ease; }
+    .fsoc:hover { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.4); color: #93c5fd; transform: translateY(-2px); }
+    .footer-contact { font-size: 13.5px; color: #8b95b2; line-height: 1.9; font-weight: 300; }
+    .footer-contact a { color: #8b95b2; text-decoration: none; }
+    .footer-contact a:hover { color: #93c5fd; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 32px; max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-copy { font-size: 13px; color: #6b7094; }
+    .footer-copy a { color: #93c5fd; text-decoration: none; }
+    .footer-copy a:hover { text-decoration: underline; }
+    .footer-location { font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7094; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1024px) {
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { max-width: 480px; }
+    }
+    @media (max-width: 768px) {
+      .course-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .hero-inner { padding: 56px 20px 48px; }
+      .courses-section { padding: 56px 20px 72px; }
+      .why-band { padding: 48px 20px; }
+      .cta-band { padding: 56px 20px; }
+    }
+    @media (max-width: 560px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .footer-top { grid-template-columns: 1fr; padding: 40px 20px 28px; }
+      .header-inner { padding: 0 16px; }
+      .footer-bottom { padding: 16px 20px; flex-direction: column; text-align: center; }
+      .hero-right { grid-template-columns: 1fr 1fr; }
+      .hero-stat:first-child { grid-column: span 2; }
+      .cta-actions { flex-direction: column; align-items: center; }
+    }
+  
+.mob-theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-top:6px;border-top:1px solid var(--border);}
+.mob-theme-row span{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text);}
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <img src="assets/img/Logo/ITS-10.png" alt="Ilan Tech Solutions" class="logo-img" id="navbar-logo" onerror="this.style.display='none'">
+      <a href="index.html" class="logo-text">Ilan Tech Solutions</a>
+      <!-- <div class="header-dot"></div> -->
+      <ul class="header-nav">
+        <li><a href="index.html">Home</a></li>
+        <!-- <li><a href="#courses">Courses</a></li> -->
+        <li class="nav-dropdown">
+          <a href="#">Careers <i class="bi bi-chevron-down" style="font-size:10px;"></i></a>
+          <div class="drop-menu">
+            <a href="portfolio-details.html">Internship</a>
+            <a href="Intern-page.html">Courses</a>
+            <a href="Job-page.html">Jobs</a>
+          </div>
+        </li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta">
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank">
+            Apply Now <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </li>
+      </ul>
+     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+  <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+  <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+  <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+</button>
+
+  <button class="mobile-toggle" id="mob-toggle" aria-label="Toggle menu">
+        <i class="bi bi-list" id="mob-icon"></i>
+      </button>
+    </div>
+</header>
+
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <!-- <a href="#courses">Courses</a> -->
+    <a href="portfolio-details.html">Internship</a>
+    <a href="Job-page.html">Jobs</a>
+    <a href="#contact">Contact</a>
+    <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="mob-cta">
+      Apply Now <i class="bi bi-arrow-up-right"></i>
+    </a>
+
+  <div class="mob-theme-row">
+    <span>Dark Mode</span>
+    <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+      <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+      <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+    </button>
+  </div>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Career-Ready Training</div>
+        <h1>Build Skills That<br><em>Industries Demand</em></h1>
+        <p class="hero-sub">
+          Expert-led, offline courses in Oracle, APEX, PHP and Web Development.
+          Get hands-on training and launch your tech career with confidence.
+        </p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn-primary-hero">
+            <i class="bi bi-mortarboard-fill"></i> Explore Courses
+          </a>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="btn-secondary-hero">
+            <i class="bi bi-box-arrow-in-right"></i> Login / Apply
+          </a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat">
+          <div class="hs-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <div class="hs-num">6+</div>
+          <div class="hs-label">Courses Available</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-icon"><i class="bi bi-people-fill"></i></div>
+          <div class="hs-num">100+</div>
+          <div class="hs-label">Students Trained</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-icon"><i class="bi bi-calendar-check-fill"></i></div>
+          <div class="hs-num">3mo</div>
+          <div class="hs-label">Avg Duration</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hs-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="hs-num">IRL</div>
+          <div class="hs-label">Offline Training</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <div class="courses-section" id="courses">
+    <div class="section-header">
+      <div class="sec-eyebrow">What We Offer</div>
+      <h2>Our <em>Training Courses</em></h2>
+      <p>Find the tools you need to maximise your career. Our offline training courses are designed and delivered by world-class experts.</p>
+    </div>
+    <div class="course-grid">
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/tech2.jpg" alt="Oracle OAF + WF Developer" onerror="this.style.background='var(--bg3)';this.style.display='none';">
+          <span class="course-badge">Oracle</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 3 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Oracle OAF + WF Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>Oracle Application Framework deep dive</li>
+            <li>Workflow automation &amp; customisation</li>
+            <li>Real-world project work included</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/tech1.jpg" alt="Oracle OAF Developer" onerror="this.style.display='none';">
+          <span class="course-badge">Oracle</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 3 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Oracle OAF Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>OAF architecture &amp; page creation</li>
+            <li>Controller, VO &amp; AM programming</li>
+            <li>Hands-on labs &amp; assignments</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/wf.jpg" alt="Oracle APEX Developer" onerror="this.style.display='none';">
+          <span class="course-badge">APEX</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 3 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Oracle APEX Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>Low-code app development with APEX</li>
+            <li>PL/SQL integration &amp; REST APIs</li>
+            <li>Build &amp; deploy real applications</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/website.jpg" alt="Website + PHP Developer" onerror="this.style.display='none';">
+          <span class="course-badge">Web Dev</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 3 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Website + PHP Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>HTML, CSS, JS fundamentals</li>
+            <li>PHP backend &amp; MySQL database</li>
+            <li>Full project from scratch</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/apex.jpg" alt="PHP Developer" onerror="this.style.display='none';">
+          <span class="course-badge">PHP</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 2 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">PHP Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>Core PHP &amp; OOP concepts</li>
+            <li>MySQL CRUD operations</li>
+            <li>Dynamic web app development</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-img">
+          <img src="assets/img/oaf.webp" alt="Website Developer" onerror="this.style.display='none';">
+          <span class="course-badge">Web Dev</span>
+          <span class="course-duration"><i class="bi bi-clock"></i> 2 Months</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Website Developer</div>
+          <div class="course-meta">
+            <div class="meta-row"><i class="bi bi-display"></i><span><strong>Mode:</strong> Offline, In-Person</span></div>
+            <div class="meta-row"><i class="bi bi-person-badge"></i><span><strong>Mentor:</strong> World-class experts</span></div>
+          </div>
+          <ul class="course-highlights">
+            <li>Modern HTML5 &amp; CSS3</li>
+            <li>Responsive design principles</li>
+            <li>JavaScript interactivity</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <span class="course-mode">Offline</span>
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="enroll-btn">Enroll <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div class="why-band">
+    <div class="why-inner">
+      <div class="section-header" style="margin-bottom:0;">
+        <div class="sec-eyebrow">Why Choose Us</div>
+        <h2>Training Built for <em>Real Careers</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-person-workspace"></i></div>
+          <div class="why-title">Expert Mentors</div>
+          <div class="why-desc">Learn directly from industry practitioners with years of enterprise experience.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-laptop"></i></div>
+          <div class="why-title">Hands-On Learning</div>
+          <div class="why-desc">Every course includes real project work, not just theory — you build from day one.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-briefcase-fill"></i></div>
+          <div class="why-title">Career Support</div>
+          <div class="why-desc">We connect top performers with live job opportunities within Ilan Tech Solutions.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <div class="why-title">Certified Training</div>
+          <div class="why-desc">Earn a certificate on completion that validates your skills to employers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band" id="contact">
+    <div class="cta-glow"></div>
+    <div class="cta-inner">
+      <div class="sec-eyebrow" style="justify-content:center;margin-bottom:14px;">
+        <span style="width:24px;height:2px;background:var(--teal);display:inline-block;"></span>
+        Ready to Start?
+        <span style="width:24px;height:2px;background:var(--teal);display:inline-block;"></span>
+      </div>
+      <h2>Take the First Step Toward Your <em>Tech Career</em></h2>
+      <p>Join hundreds of students already building in-demand skills. Enroll today and start your journey with Ilan Tech Solutions.</p>
+      <div class="cta-actions">
+        <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="btn-primary-hero">
+          <i class="bi bi-mortarboard-fill"></i> Enroll Now
+        </a>
+        <a href="index.html#contact" class="btn-secondary-hero">
+          <i class="bi bi-chat-dots"></i> Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-row">
+          <img src="assets/img/Logo/ITS-01.png" alt="ITS Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="footer-brand-name">Ilan Tech Solutions Pvt Ltd</div>
+        <p class="footer-desc">Since 2022, transforming the digital landscape with innovation and reliability. Oracle EBS, APEX, Fusion, Web Development, and Creative Services.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Offices</div>
+        <div class="footer-address-block">
+          <div class="footer-sub-title">Head Office</div>
+          <div class="footer-address">33B, Ambethkar South Street,<br>Allinagaram, Theni – 625531</div>
+        </div>
+        <div class="footer-address-block">
+          <div class="footer-sub-title">Branch Office</div>
+          <div class="footer-address">Veerappa Ayyanar Road,<br>Allinagaram, Theni – 625531</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/p/Ilan-Tech-Solutions-100088179344975/" class="fsoc" title="Facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+          <a href="https://www.instagram.com/ilantechsolutions/" class="fsoc" title="Instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+          <a href="https://www.youtube.com/channel/UCTPtasENhaX6FBCv5D9AO1w" class="fsoc" title="YouTube" target="_blank"><i class="bx bxl-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/ilantechsolutions/mycompany/" class="fsoc" title="LinkedIn" target="_blank"><i class="bx bxl-linkedin"></i></a>
+          <a href="https://x.com/itsilantech" class="fsoc" title="Twitter" target="_blank"> <i class="bi bi-twitter-x"></i></a>
+          <a href="https://web.whatsapp.com/7094902110" class="fsoc" title="WhatsApp" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+        </div>
+        <div class="footer-contact">
+          <div>📞 +91 4447663601 &nbsp;|&nbsp; +91 7845937740</div>
+          <div>✉️ <a href="mailto:info@ilantechsolutions.com">info@ilantechsolutions.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 <a href="index.html">Ilan Tech Solutions Pvt. Ltd.</a> &nbsp;&middot;&nbsp; All Rights Reserved</div>
+      <div class="footer-location">Theni, India</div>
+    </div>
+  </footer>
+
+  <script>
+    const mobToggle = document.getElementById('mob-toggle');
+    const mobNav    = document.getElementById('mobile-nav');
+    const mobIcon   = document.getElementById('mob-icon');
+    mobToggle.addEventListener('click', () => {
+      mobNav.classList.toggle('open');
+      mobIcon.className = mobNav.classList.contains('open') ? 'bi bi-x-lg' : 'bi bi-list';
+    });
+    mobNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { mobNav.classList.remove('open'); mobIcon.className = 'bi bi-list'; });
+    });
+    (function(){
+  var navLogo=document.getElementById('navbar-logo');
+  function updateNavLogo(theme){
+    if(!navLogo) return;
+    navLogo.src = theme==='dark' ? 'assets/img/Logo/ITS-01.png' : 'assets/img/Logo/ITS-10.png';
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme',theme);
+    try{ localStorage.setItem('its-theme',theme); }catch(e){}
+    updateNavLogo(theme);
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+  }
+  function toggleTheme(){
+    applyTheme(currentTheme()==='dark' ? 'light' : 'dark');
+  }
+  var btnDesktop=document.getElementById('theme-toggle');
+  var btnMobile=document.getElementById('theme-toggle-mobile');
+  if(btnDesktop) btnDesktop.addEventListener('click',toggleTheme);
+  if(btnMobile) btnMobile.addEventListener('click',toggleTheme);
+  updateNavLogo(currentTheme());
+})();
+  </script>
+<!-- <script src="assets/js/cookie-consent.js"></script> -->
+</body>
+</html>

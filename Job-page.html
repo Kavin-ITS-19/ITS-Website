@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers – Ilan Tech Solutions</title>
+  <meta name="description" content="Explore career opportunities at Ilan Tech Solutions. Join a fast-growing IT company working on Oracle, APEX, Fusion and Web Development.">
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo/blue_its_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════
+       DESIGN TOKENS — LIGHT PROFESSIONAL
+    ══════════════════════════════════════ */
+     :root{
+  --bg:#f7efea;
+  --bg2:#efe2da;
+  --bg3:#ebddd3;
+  --surface:#fbf8f5;
+  --surface2:#f7efea;
+  --teal:#2563eb;
+  --teal-dim:#1d4ed8;
+  --teal-glow:rgba(37,99,235,0.08);
+  --amber:#f59e0b;
+  --amber-glow:rgba(245,158,11,0.10);
+  --white:#2c2018;
+  --offwhite:#332419;
+  --text:#6e5a4e;
+  --muted:#a9938a;
+  --border:rgba(60,40,28,0.12);
+  --border2:rgba(37,99,235,0.25);
+}
+ 
+/* ---------- STEP 2 — light-theme hardcoded-hex overrides ---------- */
+[data-theme="light"] #site-header{background:rgba(251,248,245,0.95)}
+[data-theme="light"] .hero-bg{background:linear-gradient(120deg,#fdf8f5 0%,#f7efea 50%,#f2e3da 100%)}
+[data-theme="light"] .stats-band{background:rgba(251,248,245,0.92)}
+[data-theme="light"] .card-photo-section{background:linear-gradient(160deg,#fbf3ec 0%,#f2e0d4 100%)}
+[data-theme="light"] .photo-ring-inner{background:#f2e0d4}
+[data-theme="light"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="light"] .quote-block{background:linear-gradient(135deg,rgba(37,99,235,0.05) 0%,rgba(245,158,11,0.04) 100%);border-color:rgba(37,99,235,0.18)}
+ 
+/* ---------- STEP 3 — dark theme palette ---------- */
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --bg2:#0f0f18;
+  --bg3:#141420;
+  --surface:#1a1a2e;
+  --surface2:#1f1f35;
+  --teal:#00d4b8;
+  --teal-dim:#00a896;
+  --teal-glow:rgba(0,212,184,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --white:#ffffff;
+  --offwhite:#e8eaf0;
+  --text:#b8bcd0;
+  --muted:#6b7094;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(0,212,184,0.2);
+}
+ 
+/* ---------- STEP 4 — dark-theme hardcoded-hex overrides ---------- */
+[data-theme="dark"] body::before{background-image:linear-gradient(rgba(0,212,184,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,0.04) 1px,transparent 1px)}
+[data-theme="dark"] #site-header{background:rgba(10,10,15,0.92)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(120deg,#0a0a0f 0%,#0f0f18 50%,#0d1a2e 100%)}
+[data-theme="dark"] .hero-bg::before{background-image:radial-gradient(circle,rgba(0,212,184,0.08) 1px,transparent 1px)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(135deg,transparent 40%,rgba(0,212,184,0.05) 40%)}
+[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(0,212,184,0.14) 0%,transparent 65%)}
+[data-theme="dark"] .hero-glow2{background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%)}
+[data-theme="dark"] .stats-band{background:rgba(15,15,24,0.92)}
+[data-theme="dark"] .card-photo-section{background:linear-gradient(160deg,#13131f 0%,#0d1a2e 100%)}
+[data-theme="dark"] .card-photo-section::before{background-image:radial-gradient(circle,rgba(0,212,184,0.10) 1px,transparent 1px)}
+[data-theme="dark"] .card-photo-section::after{border-color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .photo-ring-inner{background:#13131f}
+[data-theme="dark"] .ceo-photo{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="dark"] .quote-block{background:linear-gradient(135deg,rgba(0,212,184,0.08) 0%,rgba(245,166,35,0.05) 100%);border-color:rgba(0,212,184,0.22)}
+[data-theme="dark"] .quote-block::before{color:rgba(0,212,184,0.10)}
+[data-theme="dark"] .value-card:hover{background:var(--surface2)}
+[data-theme="dark"] .social-icon{background:var(--bg2)}
+[data-theme="dark"] .social-icon:hover{background:var(--teal-glow);border-color:var(--teal);color:var(--teal)}
+[data-theme="dark"] .site-footer{background:#06060a}
+[data-theme="dark"] .footer-brand span{color:#8b95b2}
+ 
+/* ---------- STEP 5 — theme toggle switch ---------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;
+  width:54px;height:28px;border-radius:30px;
+  background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;padding:0;flex-shrink:0;margin-left:10px;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.theme-toggle:hover{border-color:var(--border2)}
+.theme-toggle .tt-track-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);transition:opacity .25s ease}
+.theme-toggle .tt-track-icon.ti-sun{left:7px}
+.theme-toggle .tt-track-icon.ti-moon{right:7px}
+.theme-toggle .tt-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease;
+  z-index:1;
+}
+[data-theme="dark"] .theme-toggle{background:var(--teal)}
+[data-theme="dark"] .theme-toggle .tt-thumb{transform:translateX(26px);color:var(--teal)}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-sun{opacity:0}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-moon{opacity:1}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-sun{opacity:1;color:rgba(255,255,255,.85)}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-moon{opacity:0}
+ 
+/* ---------- STEP 6 — smooth transitions ---------- */
+body,#site-header,.hero-bg,.stats-band,.profile-card,.card-photo-section,
+.value-card,.quote-block,.site-footer,.social-icon{
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--offwhite);
+      font-family: 'Nunito Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* animated grid */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 30s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+
+    /* ══ HEADER ══ */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; height: 68px;
+      display: flex; align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(26,31,54,0.08);
+    }
+    .header-inner {
+      width: 100%; max-width: 1280px;
+      margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-img { height: 38px; width: auto; object-fit: contain; }
+    .logo-text {
+      font-family: 'Syne', sans-serif; font-size: 15px;
+      font-weight: 700; color: var(--white); text-decoration: none;
+    }
+    .logo-text:hover { color: var(--teal); }
+    .header-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+    .header-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; list-style: none; }
+    .header-nav a {
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+      color: var(--text); text-decoration: none; padding: 6px 14px;
+      border-radius: 6px; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .header-nav a:hover { color: var(--teal); background: var(--teal-glow); }
+    .header-nav .nav-cta a { color: var(--teal); border: 1.5px solid var(--border2); }
+    .header-nav .nav-cta a:hover { background: var(--teal-glow); border-color: var(--teal); color: var(--teal-dim); }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
+    .nav-dropdown .drop-menu {
+      display: none; position: absolute;
+      top: 100%; left: 0; min-width: 160px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(26,31,54,0.12); z-index: 200;
+    }
+    .nav-dropdown:hover .drop-menu { display: block; }
+    .drop-menu a { display: block; padding: 10px 16px; color: var(--text); font-size: 13px; }
+    .drop-menu a:hover { background: var(--teal-glow); color: var(--teal); }
+
+    .mobile-toggle{
+      display: none; margin-left: auto; background: none;
+      border: none; color: var(--white); font-size: 24px; cursor: pointer; padding: 4px;;min-width:32px;min-height:32px;display:none;align-items:center;justify-content:center}
+    .mobile-nav {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(26,31,54,0.08);
+      z-index: 999; padding: 16px 24px 20px;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600;
+      color: var(--text); text-decoration: none; padding: 10px 14px;
+      border-radius: 8px; transition: all 0.2s;
+    }
+    .mobile-nav a:hover { background: var(--teal-glow); color: var(--teal); }
+    .mobile-nav .mob-cta { margin-top: 8px; background: var(--teal-glow); border: 1px solid var(--border2); color: var(--teal); }
+
+    @media (max-width: 860px) {
+      .header-nav { display: none; }
+      .mobile-toggle { display: flex; } #theme-toggle{display:none!important;}
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      flex: 1;
+      margin-top: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 68px);
+      overflow: hidden;
+      z-index: 1;
+      padding: 80px 32px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #eef4ff 0%, #f5f7fa 40%, #e8f0fe 100%);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: .6;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 40%; height: 100%;
+      background: linear-gradient(135deg, transparent 60%, rgba(37,99,235,0.04) 100%);
+      clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .hero-glow-c {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 65%);
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    .hero-glow-a {
+      position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%);
+      pointer-events: none;
+      animation: glowPulse 9s 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100%{opacity:1;transform:scale(1)}
+      50%{opacity:.65;transform:scale(1.08)}
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 760px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.1s ease forwards;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 4px; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after { content: ''; width: 32px; height: 2px; background: var(--teal); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+
+    .hero-sub {
+      font-size: 17px; color: var(--text); font-weight: 400;
+      line-height: 1.85; max-width: 580px;
+      margin: 0 auto 48px;
+    }
+
+    /* CTA button */
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+      letter-spacing: 0.5px; color: #ffffff;
+      background: var(--teal);
+      padding: 18px 40px; border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .hero-cta:hover {
+      background: var(--teal-dim);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(37,99,235,0.30);
+      color: #ffffff;
+    }
+    .hero-cta i { font-size: 18px; }
+
+    .hero-login {
+      display: block; margin-top: 18px;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .hero-login:hover { color: var(--teal); }
+    .hero-login i { margin-right: 4px; }
+
+    .hero-divider {
+      display: flex; align-items: center;
+      justify-content: center; gap: 16px;
+      margin: 52px auto 0;
+      max-width: 480px;
+    }
+    .hero-divider span { flex: 1; height: 1px; background: var(--border); }
+    .hero-divider small {
+      font-family: 'Syne', sans-serif; font-size: 11px;
+      font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* stat chips */
+    .hero-stats {
+      display: flex; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .h-stat {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 6px rgba(26,31,54,0.06);
+    }
+    .h-stat:hover { border-color: var(--border2); box-shadow: 0 4px 16px rgba(37,99,235,0.10); }
+    .h-stat i { color: var(--teal); font-size: 15px; }
+    .h-stat span {
+      font-family: 'Syne', sans-serif; font-size: 12px;
+      font-weight: 700; letter-spacing: 0.5px; color: var(--offwhite);
+    }
+
+    /* ══ PERKS BAND ══ */
+    .perks-band {
+      position: relative; z-index: 2;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 32px;
+      box-shadow: 0 2px 12px rgba(26,31,54,0.05);
+    }
+    .perks-inner { max-width: 1280px; margin: 0 auto; }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+    }
+    .sec-eyebrow::before, .sec-eyebrow::after { content: ''; width: 24px; height: 2px; background: var(--teal); }
+    .perks-header { text-align: center; margin-bottom: 48px; }
+    .perks-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800; color: var(--white); line-height: 1.2;
+    }
+    .perks-header h2 em { font-style: normal; color: var(--teal); }
+
+    .perks-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .perk-card {
+      padding: 28px 22px; border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      transition: all 0.25s ease;
+      opacity: 0; animation: fadeUp 0.5s ease forwards;
+      box-shadow: 0 1px 6px rgba(26,31,54,0.05);
+    }
+    .perk-card:nth-child(1) { animation-delay: 0.05s; }
+    .perk-card:nth-child(2) { animation-delay: 0.12s; }
+    .perk-card:nth-child(3) { animation-delay: 0.19s; }
+    .perk-card:nth-child(4) { animation-delay: 0.26s; }
+    .perk-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(37,99,235,0.10);
+    }
+    .perk-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--teal-glow); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 20px; margin-bottom: 16px;
+    }
+    .perk-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .perk-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; font-weight: 400; }
+
+    /* ══ FOOTER — dark anchor ══ */
+    .site-footer { position: relative; z-index: 2; background: #1a1f36; border-top: none; }
+    .footer-top {
+      max-width: 1280px; margin: 0 auto;
+      padding: 56px 32px 48px;
+      display: grid; grid-template-columns: 2fr 1.2fr 1.5fr; gap: 48px;
+    }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--amber); margin-bottom: 14px; }
+    .footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-row img { height: 32px; }
+    .footer-desc { font-size: 14px; color: #8b95b2; line-height: 1.8; font-weight: 300; }
+    .footer-col-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 16px; }
+    .footer-sub-title { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; }
+    .footer-address { font-size: 13.5px; color: #8b95b2; line-height: 1.9; font-weight: 300; }
+    .footer-address-block { margin-bottom: 20px; }
+    .footer-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .fsoc { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #8b95b2; font-size: 16px; text-decoration: none; transition: all 0.22px ease; }
+    .fsoc:hover { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.4); color: #93c5fd; transform: translateY(-2px); }
+    .footer-contact { font-size: 13.5px; color: #8b95b2; line-height: 1.9; font-weight: 300; }
+    .footer-contact a { color: #8b95b2; text-decoration: none; }
+    .footer-contact a:hover { color: #93c5fd; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 32px; max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-copy { font-size: 13px; color: #6b7094; }
+    .footer-copy a { color: #93c5fd; text-decoration: none; }
+    .footer-copy a:hover { text-decoration: underline; }
+    .footer-location { font-family: 'Syne', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7094; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      .perks-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 56px 20px; min-height: calc(100vh - 68px); }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-cta { padding: 15px 28px; font-size: 14px; }
+      .hero-stats { gap: 10px; }
+      .h-stat { padding: 8px 14px; }
+      .perks-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .footer-top { grid-template-columns: 1fr; padding: 40px 20px 28px; }
+      .footer-bottom { padding: 16px 20px; flex-direction: column; text-align: center; }
+      .header-inner { padding: 0 16px; }
+      .perks-band { padding: 48px 20px; }
+    }
+  
+.mob-theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-top:6px;border-top:1px solid var(--border);}
+.mob-theme-row span{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text);}
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <img src="assets/img/Logo/ITS-10.png" alt="Ilan Tech Solutions" class="logo-img" id="navbar-logo" onerror="this.style.display='none'">
+      <a href="index.html" class="logo-text">Ilan Tech Solutions</a>
+      <!-- <div class="header-dot"></div> -->
+      <ul class="header-nav">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="#">Careers <i class="bi bi-chevron-down" style="font-size:10px;"></i></a>
+          <div class="drop-menu">
+            <a href="portfolio-details.html">Internship</a>
+            <a href="Intern-page.html">Courses</a>
+            <a href="Job-page.html">Jobs</a>
+          </div>
+        </li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="nav-cta">
+          <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank">
+            Apply Now <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </li>
+      </ul>
+       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+  <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+  <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+  <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+</button>
+      
+
+  <button class="mobile-toggle" id="mob-toggle" aria-label="Toggle menu">
+        <i class="bi bi-list" id="mob-icon"></i>
+      </button>
+    </div>
+</header>
+
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="portfolio-details.html">Internship</a>
+    <a href="Intern-page.html">Courses</a>
+    <a href="Job-page.html">Jobs</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="mob-cta">
+      Apply Now <i class="bi bi-arrow-up-right"></i>
+    </a>
+
+  <div class="mob-theme-row">
+    <span>Dark Mode</span>
+    <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+      <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+      <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+    </button>
+  </div>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow-c"></div>
+    <div class="hero-glow-a"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">We're Hiring</div>
+
+      <h1>Ignite Your Career<br>at <em>Ilan Tech Solutions</em></h1>
+
+      <p class="hero-sub">
+        Join a fast-growing IT company delivering world-class Oracle, APEX, Fusion
+        and Web solutions. Our doors are open to driven individuals who want to
+        build something that truly matters.
+      </p>
+
+      <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="hero-cta">
+        <i class="bi bi-briefcase-fill"></i> Explore Open Positions
+      </a>
+
+      <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="hero-login">
+        <i class="bi bi-box-arrow-in-right"></i> Already registered? Login here
+      </a>
+
+      <div class="hero-divider">
+        <span></span>
+        <small>Why Ilan Tech?</small>
+        <span></span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="h-stat">
+          <i class="bi bi-people-fill"></i>
+          <span>30+ Team Members</span>
+        </div>
+        <div class="h-stat">
+          <i class="bi bi-rocket-takeoff-fill"></i>
+          <span>Fast-Growing Since 2022</span>
+        </div>
+        <div class="h-stat">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>Theni</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  <div class="perks-band">
+    <div class="perks-inner">
+      <div class="perks-header">
+        <div class="sec-eyebrow">Life at Ilan Tech</div>
+        <h2>Why Build Your Career <em>With Us</em></h2>
+      </div>
+      <div class="perks-grid">
+        <div class="perk-card">
+          <div class="perk-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+          <div class="perk-title">Fast Growth</div>
+          <div class="perk-desc">We grew from 0 to 30+ people in 3 years. Your career accelerates with the company.</div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="bi bi-lightbulb-fill"></i></div>
+          <div class="perk-title">Real Impact</div>
+          <div class="perk-desc">No bureaucracy. Your work reaches real enterprise clients and ships fast.</div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="bi bi-person-workspace"></i></div>
+          <div class="perk-title">Expert Mentorship</div>
+          <div class="perk-desc">Learn from seasoned Oracle and tech professionals invested in your growth.</div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon"><i class="bi bi-heart-fill"></i></div>
+          <div class="perk-title">People First</div>
+          <div class="perk-desc">A culture built on empathy, opportunity and the belief that great people make great products.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-row">
+          <img src="assets/img/Logo/ITS-01.png" alt="ITS Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="footer-brand-name">Ilan Tech Solutions Pvt Ltd</div>
+        <p class="footer-desc">Since 2022, transforming the digital landscape with innovation and reliability. Oracle EBS, APEX, Fusion, Web Development, and Creative Services.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Offices</div>
+        <div class="footer-address-block">
+          <div class="footer-sub-title">Head Office</div>
+          <div class="footer-address">33B, Ambethkar South Street,<br>Allinagaram, Theni – 625531</div>
+        </div>
+        <div class="footer-address-block">
+          <div class="footer-sub-title">Branch Office</div>
+          <div class="footer-address">Veerappa Ayyanar Road,<br>Allinagaram, Theni – 625531</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/p/Ilan-Tech-Solutions-100088179344975/" class="fsoc" title="Facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+          <a href="https://www.instagram.com/ilantechsolutions/" class="fsoc" title="Instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+          <a href="https://www.youtube.com/channel/UCTPtasENhaX6FBCv5D9AO1w" class="fsoc" title="YouTube" target="_blank"><i class="bx bxl-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/ilantechsolutions/mycompany/" class="fsoc" title="LinkedIn" target="_blank"><i class="bx bxl-linkedin"></i></a>
+          <a href="https://x.com/itsilantech" class="fsoc" title="Twitter" target="_blank"> <i class="bi bi-twitter-x"></i></a>
+          <a href="https://web.whatsapp.com/7094902110" class="fsoc" title="WhatsApp" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+        </div>
+        <div class="footer-contact">
+          <div>📞 +91 4447663601 &nbsp;|&nbsp; +91 7845937740</div>
+          <div>✉️ <a href="mailto:info@ilantechsolutions.com">info@ilantechsolutions.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 <a href="index.html">Ilan Tech Solutions Pvt. Ltd.</a> &nbsp;&middot;&nbsp; All Rights Reserved</div>
+      <div class="footer-location">Theni, India</div>
+    </div>
+  </footer>
+  <script>
+    const mobToggle = document.getElementById('mob-toggle');
+    const mobNav    = document.getElementById('mobile-nav');
+    const mobIcon   = document.getElementById('mob-icon');
+    mobToggle.addEventListener('click', () => {
+      mobNav.classList.toggle('open');
+      mobIcon.className = mobNav.classList.contains('open') ? 'bi bi-x-lg' : 'bi bi-list';
+    });
+    mobNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { mobNav.classList.remove('open'); mobIcon.className = 'bi bi-list'; });
+    });
+
+    (function(){
+  var navLogo=document.getElementById('navbar-logo');
+  function updateNavLogo(theme){
+    if(!navLogo) return;
+    navLogo.src = theme==='dark' ? 'assets/img/Logo/ITS-01.png' : 'assets/img/Logo/ITS-10.png';
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme',theme);
+    try{ localStorage.setItem('its-theme',theme); }catch(e){}
+    updateNavLogo(theme);
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+  }
+  function toggleTheme(){
+    applyTheme(currentTheme()==='dark' ? 'light' : 'dark');
+  }
+  var btnDesktop=document.getElementById('theme-toggle');
+  var btnMobile=document.getElementById('theme-toggle-mobile');
+  if(btnDesktop) btnDesktop.addEventListener('click',toggleTheme);
+  if(btnMobile) btnMobile.addEventListener('click',toggleTheme);
+  updateNavLogo(currentTheme());
+})();
+  </script>
+  <!-- <script src="assets/js/cookie-consent.js"></script> -->
+</body>
+</html>

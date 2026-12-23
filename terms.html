@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms &amp; Conditions – Ilan Tech Solutions</title>
+  <meta name="description" content="Terms and Conditions for Ilan Tech Solutions (ITS) website usage.">
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo/blue_its_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+ :root{
+  --bg:#f7efea;
+  --bg2:#efe2da;
+  --bg3:#ebddd3;
+  --surface:#fbf8f5;
+  --surface2:#f7efea;
+  --teal:#2563eb;
+  --teal-dim:#1d4ed8;
+  --teal-glow:rgba(37,99,235,0.08);
+  --amber:#f59e0b;
+  --amber-glow:rgba(245,158,11,0.10);
+  --white:#2c2018;
+  --offwhite:#332419;
+  --text:#6e5a4e;
+  --muted:#a9938a;
+  --border:rgba(60,40,28,0.12);
+  --border2:rgba(37,99,235,0.25);
+}
+ 
+/* ---------- STEP 2 — light-theme hardcoded-hex overrides ---------- */
+[data-theme="light"] #site-header{background:rgba(251,248,245,0.95)}
+[data-theme="light"] .hero-bg{background:linear-gradient(120deg,#fdf8f5 0%,#f7efea 50%,#f2e3da 100%)}
+[data-theme="light"] .stats-band{background:rgba(251,248,245,0.92)}
+[data-theme="light"] .card-photo-section{background:linear-gradient(160deg,#fbf3ec 0%,#f2e0d4 100%)}
+[data-theme="light"] .photo-ring-inner{background:#f2e0d4}
+[data-theme="light"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="light"] .quote-block{background:linear-gradient(135deg,rgba(37,99,235,0.05) 0%,rgba(245,158,11,0.04) 100%);border-color:rgba(37,99,235,0.18)}
+ 
+/* ---------- STEP 3 — dark theme palette ---------- */
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --bg2:#0f0f18;
+  --bg3:#141420;
+  --surface:#1a1a2e;
+  --surface2:#1f1f35;
+  --teal:#00d4b8;
+  --teal-dim:#00a896;
+  --teal-glow:rgba(0,212,184,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --white:#ffffff;
+  --offwhite:#e8eaf0;
+  --text:#b8bcd0;
+  --muted:#6b7094;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(0,212,184,0.2);
+}
+ 
+/* ---------- STEP 4 — dark-theme hardcoded-hex overrides ---------- */
+[data-theme="dark"] body::before{background-image:linear-gradient(rgba(0,212,184,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,0.04) 1px,transparent 1px)}
+[data-theme="dark"] #site-header{background:rgba(10,10,15,0.92)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(120deg,#0a0a0f 0%,#0f0f18 50%,#0d1a2e 100%)}
+[data-theme="dark"] .hero-bg::before{background-image:radial-gradient(circle,rgba(0,212,184,0.08) 1px,transparent 1px)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(135deg,transparent 40%,rgba(0,212,184,0.05) 40%)}
+[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(0,212,184,0.14) 0%,transparent 65%)}
+[data-theme="dark"] .hero-glow2{background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%)}
+[data-theme="dark"] .stats-band{background:rgba(15,15,24,0.92)}
+[data-theme="dark"] .card-photo-section{background:linear-gradient(160deg,#13131f 0%,#0d1a2e 100%)}
+[data-theme="dark"] .card-photo-section::before{background-image:radial-gradient(circle,rgba(0,212,184,0.10) 1px,transparent 1px)}
+[data-theme="dark"] .card-photo-section::after{border-color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .photo-ring-inner{background:#13131f}
+[data-theme="dark"] .ceo-photo{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="dark"] .quote-block{background:linear-gradient(135deg,rgba(0,212,184,0.08) 0%,rgba(245,166,35,0.05) 100%);border-color:rgba(0,212,184,0.22)}
+[data-theme="dark"] .quote-block::before{color:rgba(0,212,184,0.10)}
+[data-theme="dark"] .value-card:hover{background:var(--surface2)}
+[data-theme="dark"] .social-icon{background:var(--bg2)}
+[data-theme="dark"] .social-icon:hover{background:var(--teal-glow);border-color:var(--teal);color:var(--teal)}
+[data-theme="dark"] .site-footer{background:#06060a}
+[data-theme="dark"] .footer-brand span{color:#8b95b2}
+ 
+/* ---------- STEP 5 — theme toggle switch ---------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;
+  width:54px;height:28px;border-radius:30px;
+  background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;padding:0;flex-shrink:0;margin-left:10px;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.theme-toggle:hover{border-color:var(--border2)}
+.theme-toggle .tt-track-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);transition:opacity .25s ease}
+.theme-toggle .tt-track-icon.ti-sun{left:7px}
+.theme-toggle .tt-track-icon.ti-moon{right:7px}
+.theme-toggle .tt-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease;
+  z-index:1;
+}
+[data-theme="dark"] .theme-toggle{background:var(--teal)}
+[data-theme="dark"] .theme-toggle .tt-thumb{transform:translateX(26px);color:var(--teal)}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-sun{opacity:0}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-moon{opacity:1}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-sun{opacity:1;color:rgba(255,255,255,.85)}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-moon{opacity:0}
+ 
+/* ---------- STEP 6 — smooth transitions ---------- */
+body,#site-header,.hero-bg,.stats-band,.profile-card,.card-photo-section,
+.value-card,.quote-block,.site-footer,.social-icon{
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--offwhite);font-family:'Nunito Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(37,99,235,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.04) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 30s linear infinite}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:60px 60px}}
+/* HEADER */
+#site-header{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(26,31,54,0.08)}
+.hdr{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:12px}
+.logo-img{height:38px;width:auto;object-fit:contain}
+.logo-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-decoration:none}
+.logo-text:hover{color:var(--teal)}
+.hdot{width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.hnav{margin-left:auto;display:flex;align-items:center;gap:4px;list-style:none}
+.hnav a{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all .2s;white-space:nowrap}
+.hnav a:hover{color:var(--teal);background:var(--teal-glow)}
+.hnav .ncta a{color:var(--teal);border:1.5px solid var(--border2)}
+.ndrop{position:relative}
+.ndrop>a{display:flex;align-items:center;gap:4px}
+.dmenu{display:none;position:absolute;top:100%;left:0;min-width:155px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px rgba(26,31,54,0.12);z-index:200}
+.ndrop:hover .dmenu{display:block}
+.dmenu a{display:block;padding:10px 16px;color:var(--text);font-size:13px}
+.dmenu a:hover{background:var(--teal-glow);color:var(--teal)}
+.mob-toggle{display:none;margin-left:auto;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer;min-width:32px;min-height:32px;display:none;align-items:center;justify-content:center}
+.mob-nav{display:none;position:fixed;top:68px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:999;padding:16px 24px 20px;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(26,31,54,0.08)}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:10px 14px;border-radius:8px;transition:all .2s}
+.mob-nav a:hover{background:var(--teal-glow);color:var(--teal)}
+.mob-nav .mc{margin-top:8px;background:var(--teal-glow);border:1px solid var(--border2);color:var(--teal)}
+@media(max-width:900px){.hnav{display:none}.mob-toggle{display:flex}#theme-toggle{display:none!important;}}
+/* HERO BANNER */
+.page-hero{position:relative;margin-top:68px;background:linear-gradient(125deg,#eef4ff 0%,#f5f7fa 40%,#e8f0fe 70%,#f0f3f9 100%);padding:64px 32px 56px;overflow:hidden;border-bottom:1px solid var(--border)}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(37,99,235,0.06) 1px,transparent 1px);background-size:40px 40px;opacity:.5}
+.page-hero-glow{position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,0.10) 0%,transparent 65%);pointer-events:none}
+.page-hero-inner{position:relative;z-index:1;max-width:1280px;margin:0 auto}
+.page-breadcrumb{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:20px}
+.page-breadcrumb a{color:var(--teal);text-decoration:none}
+.page-breadcrumb a:hover{text-decoration:underline}
+.page-breadcrumb i{font-size:10px}
+.page-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.page-eyebrow::before,.page-eyebrow::after{content:'';width:18px;height:1.5px;background:var(--teal)}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;color:#161515;line-height:1.1;margin-bottom:14px}
+.page-hero h1 em{font-style:normal;color:var(--teal)}
+.page-hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+.meta-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.20);border-radius:20px;padding:6px 14px;font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;color:var(--teal)}
+/* CONTENT LAYOUT */
+.terms-wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:56px 32px 80px;display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+/* STICKY TOC */
+.toc-sidebar{position:sticky;top:88px}
+.toc-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 20px;box-shadow:0 2px 12px rgba(26,31,54,0.06)}
+.toc-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc-list a{display:flex;align-items:flex-start;gap:8px;font-family:'Syne',sans-serif;font-size:12.5px;font-weight:600;color:var(--text);text-decoration:none;padding:7px 10px;border-radius:8px;transition:all .2s;line-height:1.4}
+.toc-list a:hover{color:var(--teal);background:var(--teal-glow)}
+.toc-list a .toc-bullet{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:5px;opacity:0.55;transition:opacity .2s}
+.toc-list a:hover .toc-bullet{opacity:1}
+/* MAIN CONTENT */
+.terms-content{min-width:0}
+.tc-intro{background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(37,99,235,0.02));border:1px solid rgba(37,99,235,0.18);border-radius:16px;padding:28px 32px;margin-bottom:44px}
+.tc-intro p{font-size:15px;color:var(--text);line-height:1.85}
+.tc-intro strong{color:var(--white)}
+.tc-section{margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--border);opacity:0;animation:fadeUp .5s ease forwards}
+.tc-section:last-child{border-bottom:none;margin-bottom:0}
+.tc-section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.tc-num{display:none}
+.tc-section h2{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--white)}
+.tc-section p{font-size:14.5px;color:var(--text);line-height:1.85;margin-bottom:12px}
+.tc-section p:last-child{margin-bottom:0}
+.tc-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.tc-list li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--text);line-height:1.7}
+.tc-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:8px}
+.tc-highlight{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:16px 20px;margin:16px 0;font-size:14px;color:var(--text);line-height:1.75}
+.tc-highlight strong{color:var(--white)}
+/* CONTACT CARD */
+.tc-contact-card{background:linear-gradient(135deg,#eef4ff,#e8f0fe);border:1px solid rgba(37,99,235,0.20);border-radius:18px;padding:32px 36px;margin-top:48px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.tc-contact-icon{width:60px;height:60px;border-radius:16px;background:rgba(37,99,235,0.12);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:26px;flex-shrink:0}
+.tc-contact-text h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#191818;margin-bottom:6px}
+.tc-contact-text p{font-size:14px;color:#515154;margin-bottom:10px}
+.tc-contact-text a{color:var(--teal);text-decoration:none;font-weight:600}
+.tc-contact-text a:hover{text-decoration:underline}
+/* animations */
+.tc-section:nth-child(1){animation-delay:.05s}.tc-section:nth-child(2){animation-delay:.1s}.tc-section:nth-child(3){animation-delay:.15s}.tc-section:nth-child(4){animation-delay:.2s}.tc-section:nth-child(5){animation-delay:.25s}.tc-section:nth-child(6){animation-delay:.3s}.tc-section:nth-child(7){animation-delay:.35s}.tc-section:nth-child(8){animation-delay:.4s}.tc-section:nth-child(9){animation-delay:.45s}.tc-section:nth-child(10){animation-delay:.5s}.tc-section:nth-child(11){animation-delay:.55s}.tc-section:nth-child(12){animation-delay:.6s}.tc-section:nth-child(13){animation-delay:.65s}.tc-section:nth-child(14){animation-delay:.7s}.tc-section:nth-child(15){animation-delay:.75s}.tc-section:nth-child(16){animation-delay:.8s}
+/* FOOTER */
+.site-footer{position:relative;z-index:2;background:#1a1f36}
+.footer-top{max-width:1280px;margin:0 auto;padding:56px 32px 48px;display:grid;grid-template-columns:2fr 1.2fr 1.5fr;gap:48px}
+.fbrand{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--amber);margin-bottom:14px}
+.flogo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.flogo img{height:32px}
+.fdesc{font-size:14px;color:#8b95b2;line-height:1.8;font-weight:300}
+.fcol-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.fsub-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+.faddr{font-size:13.5px;color:#8b95b2;line-height:1.9;font-weight:300;margin-bottom:18px}
+.fhq-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:20px;padding:4px 12px;margin-bottom:10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f59e0b}
+.fsocs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fsoc{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#8b95b2;font-size:16px;text-decoration:none;transition:all .22s}
+.fsoc:hover{background:rgba(37,99,235,0.2);border-color:rgba(37,99,235,0.4);color:#93c5fd;transform:translateY(-2px)}
+.fcontact{font-size:13.5px;color:#8b95b2;line-height:1.9;font-weight:300}
+.fcontact a{color:#8b95b2;text-decoration:none}
+.fcontact a:hover{color:#93c5fd}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding:20px 32px;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fcopy{font-size:13px;color:#6b7094}
+.fcopy a{color:#93c5fd;text-decoration:none}
+.floc{font-family:'Syne',sans-serif;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7094}
+.footer-links{display:flex;gap:16px;margin-top:4px}
+.footer-links a{font-size:12px;color:#6b7094;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#93c5fd}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+  .terms-wrap{grid-template-columns:1fr;padding:40px 24px 64px}
+  .toc-sidebar{position:static}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .tc-contact-card{gap:20px}
+}
+@media(max-width:560px){
+  .page-hero{padding:48px 20px 40px}
+  .footer-top{grid-template-columns:1fr;padding:36px 20px 28px}
+  .footer-bottom{flex-direction:column;text-align:center;padding:16px 20px}
+  .hdr{padding:0 16px}
+}
+  
+.mob-theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-top:6px;border-top:1px solid var(--border);}
+.mob-theme-row span{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text);}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="hdr">
+    <img src="assets/img/Logo/ITS-10.png" alt="ITS" class="logo-img" id="navbar-logo" onerror="this.style.display='none'">
+    <a href="index.html" class="logo-text">Ilan Tech Solutions</a>
+    <!-- <div class="hdot"></div> -->
+    <ul class="hnav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#portfolio">Gallery</a></li>
+      <li><a href="index.html#team">Team</a></li>
+      <li class="ndrop">
+        <a href="#">Careers <i class="bi bi-chevron-down" style="font-size:10px"></i></a>
+        <div class="dmenu">
+          <a href="portfolio-details.html">Internship</a>
+          <a href="Intern-page.html">Courses</a>
+          <a href="Job-page.html">Jobs</a>
+        </div>
+      </li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li class="ncta"><a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank">Apply Now <i class="bi bi-arrow-up-right"></i></a></li>
+    </ul>
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+  <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+  <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+  <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+</button> 
+  <button class="mob-toggle" id="mob-toggle" aria-label="Toggle menu">
+        <i class="bi bi-list" id="mob-icon"></i>
+      </button>
+  </div>
+</header>
+
+<nav class="mob-nav" id="mob-nav">
+  <a href="index.html">Home</a><a href="index.html#about">About</a>
+  <a href="index.html#services">Services</a><a href="index.html#portfolio">Gallery</a>
+  <a href="index.html#team">Team</a><a href="portfolio-details.html">Internship</a>
+  <a href="Intern-page.html">Courses</a><a href="Job-page.html">Jobs</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank" class="mc">Apply Now <i class="bi bi-arrow-up-right"></i></a>
+
+  <div class="mob-theme-row">
+    <span>Dark Mode</span>
+    <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+      <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+      <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Terms &amp; Conditions</span>
+    </div>
+    <div class="page-eyebrow">Legal</div>
+    <h1>Terms &amp; <em>Conditions</em></h1>
+    <div class="page-hero-meta">
+      <div class="meta-chip"><i class="bi bi-calendar3"></i> Effective: June 2026</div>
+      <div class="meta-chip"><i class="bi bi-building"></i> Ilan Tech Solutions Pvt. Ltd.</div>
+      <div class="meta-chip"><i class="bi bi-geo-alt-fill"></i> Theni, Tamil Nadu, India</div>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS CONTENT -->
+<div class="terms-wrap">
+
+  <!-- SIDEBAR TOC -->
+  <aside class="toc-sidebar">
+    <div class="toc-box">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-list">
+        <li><a href="#tc1"><span class="toc-bullet"></span> Acceptance of Terms</a></li>
+        <li><a href="#tc2"><span class="toc-bullet"></span> About ITS</a></li>
+        <li><a href="#tc3"><span class="toc-bullet"></span> Use of Website</a></li>
+        <li><a href="#tc4"><span class="toc-bullet"></span> Intellectual Property</a></li>
+        <li><a href="#tc5"><span class="toc-bullet"></span> Service Information</a></li>
+        <li><a href="#tc6"><span class="toc-bullet"></span> Third-Party Links</a></li>
+        <li><a href="#tc7"><span class="toc-bullet"></span> User Submissions</a></li>
+        <li><a href="#tc8"><span class="toc-bullet"></span> Recruitment &amp; Careers</a></li>
+        <li><a href="#tc9"><span class="toc-bullet"></span> Confidentiality</a></li>
+        <li><a href="#tc10"><span class="toc-bullet"></span> Limitation of Liability</a></li>
+        <li><a href="#tc11"><span class="toc-bullet"></span> Disclaimer</a></li>
+        <li><a href="#tc12"><span class="toc-bullet"></span> Privacy</a></li>
+        <li><a href="#tc13"><span class="toc-bullet"></span> Indemnification</a></li>
+        <li><a href="#tc14"><span class="toc-bullet"></span> Governing Law</a></li>
+        <li><a href="#tc15"><span class="toc-bullet"></span> Changes to Terms</a></li>
+        <li><a href="#tc16"><span class="toc-bullet"></span> Contact Information</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="terms-content">
+
+    <div class="tc-intro">
+      <p>Welcome to the <strong>Ilan Tech Solutions (ITS)</strong> website. By accessing or using our website, services, or content, you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with these terms, please do not use our website.</p>
+    </div>
+
+    <div class="tc-section" id="tc1">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Acceptance of Terms</h2>
+      </div>
+      <p>By accessing and using this website, you acknowledge that you have read, understood, and agree to be legally bound by these Terms and Conditions and all applicable laws and regulations.</p>
+    </div>
+
+    <div class="tc-section" id="tc2">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>About Ilan Tech Solutions (ITS)</h2>
+      </div>
+      <p>Ilan Tech Solutions (ITS) provides technology consulting, software development, cloud solutions, ERP services, IT staffing, integration services, and digital transformation solutions.</p>
+    </div>
+
+    <div class="tc-section" id="tc3">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Use of the Website</h2>
+      </div>
+      <p>You agree to use this website only for lawful purposes and in a manner that does not:</p>
+      <ul class="tc-list">
+        <li>Violate any applicable laws or regulations.</li>
+        <li>Infringe upon the rights of others.</li>
+        <li>Disrupt or interfere with the operation of the website.</li>
+        <li>Attempt unauthorized access to systems, networks, or data.</li>
+        <li>Upload malicious software, viruses, or harmful code.</li>
+      </ul>
+    </div>
+
+    <div class="tc-section" id="tc4">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Intellectual Property</h2>
+      </div>
+      <p>All content on this website, including but not limited to logos, trademarks, text, graphics, images, videos, documents, and software, is the property of Ilan Tech Solutions (ITS) or its licensors and is protected by applicable intellectual property laws.</p>
+      <div class="tc-highlight"><strong>Important:</strong> No content may be copied, reproduced, distributed, modified, or used for commercial purposes without prior written permission from ITS.</div>
+    </div>
+
+    <div class="tc-section" id="tc5">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Service Information</h2>
+      </div>
+      <p>ITS strives to ensure that the information on this website is accurate and up to date. However, we do not warrant that:</p>
+      <ul class="tc-list">
+        <li>Information is complete, accurate, or current.</li>
+        <li>Services will always be available.</li>
+        <li>The website will operate without interruption or error.</li>
+      </ul>
+      <p>ITS reserves the right to modify, suspend, or discontinue any service at any time without prior notice.</p>
+    </div>
+
+    <div class="tc-section" id="tc6">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Third-Party Links</h2>
+      </div>
+      <p>This website may contain links to third-party websites for informational purposes. ITS does not endorse, control, or assume responsibility for the content, policies, or practices of third-party websites.</p>
+      <p>Accessing third-party websites is at your own risk.</p>
+    </div>
+
+    <div class="tc-section" id="tc7">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>User Submissions</h2>
+      </div>
+      <p>When you submit information through contact forms, inquiries, job applications, or other channels, you agree that:</p>
+      <ul class="tc-list">
+        <li>The information provided is accurate and lawful.</li>
+        <li>You have the right to provide such information.</li>
+        <li>ITS may use the information to respond to inquiries, provide services, and conduct recruitment activities.</li>
+      </ul>
+    </div>
+
+    <div class="tc-section" id="tc8">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Recruitment and Career Applications</h2>
+      </div>
+      <p>Candidates applying through the website acknowledge that:</p>
+      <ul class="tc-list">
+        <li>Submission of an application does not guarantee employment.</li>
+        <li>Information provided may be verified through lawful background checks.</li>
+        <li>False or misleading information may result in disqualification.</li>
+      </ul>
+    </div>
+
+    <div class="tc-section" id="tc9">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Confidentiality</h2>
+      </div>
+      <p>Information submitted through the website will be handled in accordance with our Privacy Policy. Users should avoid transmitting highly confidential information through unsecured channels.</p>
+    </div>
+
+    <div class="tc-section" id="tc10">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Limitation of Liability</h2>
+      </div>
+      <p>To the maximum extent permitted by law, Ilan Tech Solutions (ITS) shall not be liable for:</p>
+      <ul class="tc-list">
+        <li>Direct or indirect damages.</li>
+        <li>Loss of profits, revenue, or business opportunities.</li>
+        <li>Data loss or corruption.</li>
+        <li>Website interruptions or downtime.</li>
+        <li>Security breaches beyond reasonable control.</li>
+      </ul>
+      <div class="tc-highlight"><strong>Please note:</strong> Your use of the website is at your own risk.</div>
+    </div>
+
+    <div class="tc-section" id="tc11">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Disclaimer</h2>
+      </div>
+      <p>The website and its content are provided on an <strong>"As Is"</strong> and <strong>"As Available"</strong> basis without warranties of any kind, whether express or implied.</p>
+      <p>ITS disclaims all warranties including merchantability, fitness for a particular purpose, non-infringement, and continuous availability.</p>
+    </div>
+
+    <div class="tc-section" id="tc12">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Privacy</h2>
+      </div>
+      <p>The collection and use of personal information are governed by our Privacy Policy. By using this website, you consent to such collection and use.</p>
+    </div>
+
+    <div class="tc-section" id="tc13">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Indemnification</h2>
+      </div>
+      <p>You agree to indemnify and hold harmless Ilan Tech Solutions (ITS), its employees, directors, partners, and affiliates from any claims, liabilities, damages, or expenses arising from your misuse of the website or violation of these Terms and Conditions.</p>
+    </div>
+
+    <div class="tc-section" id="tc14">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Governing Law</h2>
+      </div>
+      <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of India.</p>
+      <p>Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts located in <strong>Theni, Tamil Nadu, India</strong>.</p>
+    </div>
+
+    <div class="tc-section" id="tc15">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Changes to Terms</h2>
+      </div>
+      <p>ITS reserves the right to update or modify these Terms and Conditions at any time without prior notice.</p>
+      <p>Continued use of the website after changes are posted constitutes acceptance of the revised terms.</p>
+    </div>
+
+    <div class="tc-section" id="tc16">
+      <div class="tc-section-head">
+        <div class="tc-num"><i class="bi bi-circle-fill"></i></div>
+        <h2>Contact Information</h2>
+      </div>
+      <p>For any questions regarding these Terms and Conditions, please reach out to us:</p>
+      <div class="tc-contact-card">
+        <div class="tc-contact-icon"><i class="bi bi-envelope-fill"></i></div>
+        <div class="tc-contact-text">
+          <h3>Ilan Tech Solutions (ITS)</h3>
+          <p>We're happy to clarify any of these terms. Reach us directly:</p>
+          <a href="mailto:info@ilantechsolutions.com">&#9993; info@ilantechsolutions.com</a><br>
+          <a href="tel:+914447663601" style="margin-top:4px;display:inline-block">&#128222; +91 4447663601 &nbsp;|&nbsp; +91 7845937740</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="flogo"><img src="assets/img/Logo/ITS-01.png" alt="ITS" onerror="this.style.display='none'"></div>
+      <div class="fbrand">Ilan Tech Solutions Pvt Ltd</div>
+      <p class="fdesc">Since 2022, transforming the digital landscape with innovation and reliability. Oracle EBS, APEX, Fusion, Web Development, and Creative Services.</p>
+    </div>
+    <div>
+      <div class="fcol-title">Offices</div>
+      <div class="fhq-badge"><i class="bi bi-building-fill" style="font-size:10px"></i>&nbsp; Headquarters</div>
+      <div class="fsub-title">Head Office — Theni, Tamil Nadu</div>
+      <div class="faddr">33B, Ambethkar South Street,<br>Allinagaram, <strong style="color:#93c5fd">Theni – 625531</strong><br><strong style="color:#f59e0b">Tamil Nadu, India</strong></div>
+      <div class="fsub-title">Branch Office — Theni</div>
+      <div class="faddr">Veerappa Ayyanar Road, <br>Allinagaram, <strong style="color:#93c5fd">Theni – 625531</strong><br><strong style="color:#f59e0b">Tamil Nadu, India</strong></div>
+    </div>
+    <div>
+      <div class="fcol-title">Connect</div>
+      <div class="fsocs">
+        <a href="https://www.facebook.com/p/Ilan-Tech-Solutions-100088179344975/" class="fsoc" title="Facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+        <a href="https://www.instagram.com/ilantechsolutions/" class="fsoc" title="Instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+        <a href="https://www.youtube.com/channel/UCTPtasENhaX6FBCv5D9AO1w" class="fsoc" title="YouTube" target="_blank"><i class="bx bxl-youtube"></i></a>
+        <a href="https://www.linkedin.com/company/ilantechsolutions/mycompany/" class="fsoc" title="LinkedIn" target="_blank"><i class="bx bxl-linkedin"></i></a>
+        <a href="https://x.com/itsilantech" class="fsoc" title="Twitter" target="_blank"> <i class="bi bi-twitter-x"></i></a>
+        <a href="https://web.whatsapp.com/7094902110" class="fsoc" title="WhatsApp" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+        <a href="https://maps.app.goo.gl/vDx8u32bahEaj3QA6" class="fsoc" title="Location" target="_blank"><i class="bx bxs-map"></i></a>
+      </div>
+      <div class="fcontact">
+        <div>&#128222; +91 4447663601 &nbsp;|&nbsp; +91 7845937740</div>
+        <div>&#9993; <a href="mailto:info@ilantechsolutions.com">info@ilantechsolutions.com</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>
+      <div class="fcopy">&copy; 2026 <a href="index.html">Ilan Tech Solutions Pvt. Ltd.</a> &nbsp;&middot;&nbsp; All Rights Reserved</div>
+      <div class="footer-links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="floc">Theni, Tamil Nadu, India</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const mt=document.getElementById('mob-toggle'),mn=document.getElementById('mob-nav'),mi=document.getElementById('mob-icon');
+  mt.addEventListener('click',function(){mn.classList.toggle('open');mi.className=mn.classList.contains('open')?'bi bi-x-lg':'bi bi-list'});
+  mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');mi.className='bi bi-list'})});
+  // smooth scroll for TOC
+  document.querySelectorAll('.toc-list a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-88,behavior:'smooth'});
+    });
+  });
+})();
+(function(){
+  var navLogo=document.getElementById('navbar-logo');
+  function updateNavLogo(theme){
+    if(!navLogo) return;
+    navLogo.src = theme==='dark' ? 'assets/img/Logo/ITS-01.png' : 'assets/img/Logo/ITS-10.png';
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme',theme);
+    try{ localStorage.setItem('its-theme',theme); }catch(e){}
+    updateNavLogo(theme);
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+  }
+  function toggleTheme(){
+    applyTheme(currentTheme()==='dark' ? 'light' : 'dark');
+  }
+  var btnDesktop=document.getElementById('theme-toggle');
+  var btnMobile=document.getElementById('theme-toggle-mobile');
+  if(btnDesktop) btnDesktop.addEventListener('click',toggleTheme);
+  if(btnMobile) btnMobile.addEventListener('click',toggleTheme);
+  updateNavLogo(currentTheme());
+})();
+</script>
+<!-- <script src="assets/js/cookie-consent.js"></script> -->
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Consent — Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Syne:wght@600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#f7efea;--bg2:#efe2da;--surface:#fbf8f5;--teal:#2563eb;--teal-dim:#1d4ed8;--teal-glow:rgba(37,99,235,0.08);
+--amber:#f59e0b;--white:#2c2018;--text:#6e5a4e;--muted:#a9938a;--border:rgba(60,40,28,0.12);--border2:rgba(37,99,235,0.25)}
+[data-theme="dark"]{--bg:#0a0a0f;--bg2:#0f0f18;--surface:#1a1a2e;--teal:#00d4b8;--teal-dim:#00a896;
+--teal-glow:rgba(0,212,184,0.12);--amber:#f5a623;--white:#ffffff;--text:#b8bcd0;--muted:#6b7094;
+--border:rgba(255,255,255,0.07);--border2:rgba(0,212,184,0.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Nunito Sans',sans-serif;min-height:100vh;
+display:flex;align-items:center;justify-content:center;padding:40px 20px;transition:background .3s,color .3s}
+.demo-card{max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:40px;text-align:center}
+h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;margin:0 0 14px}
+p{color:var(--text);font-size:14.5px;line-height:1.8;margin:0 0 24px}
+button{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;background:var(--teal);color:#fff;border:none;
+padding:12px 24px;border-radius:8px;cursor:pointer;margin:6px}
+button:hover{background:var(--teal-dim)}
+.status{margin-top:18px;font-size:12.5px;color:var(--muted);font-family:monospace}
+</style>
+</head>
+<body>
+<div class="demo-card">
+  <h1>🍪 Cookie Consent Demo</h1>
+  <p>The banner should appear at the bottom of this page automatically on first visit. Click around, then use the buttons below to reset and re-test.</p>
+  <button onclick="localStorage.removeItem('its-cookie-consent'); location.reload();">Reset Consent &amp; Reload</button>
+  <button id="cc-settings-link">Open Preferences</button>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+function refreshStatus(){
+  var raw = localStorage.getItem('its-cookie-consent');
+  document.getElementById('status').textContent = raw ? 'Stored consent: ' + raw : 'No consent stored yet — banner should be visible.';
+}
+refreshStatus();
+setInterval(refreshStatus, 1000);
+</script>
+<script src="assets/js/cookie-consent.js"></script>
+</body>
+</html> -->

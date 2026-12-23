@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+(function(){
+  try{
+    var saved=localStorage.getItem('its-theme');
+    var theme=saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies – Ilan Tech Solutions</title>
+  <meta name="description" content="Explore how Ilan Tech Solutions has delivered Oracle Cloud Integration, ERP upgrades, digital workplace transformation, and more for clients worldwide.">
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo/blue_its_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+  :root{
+  --bg:#f7efea;
+  --bg2:#efe2da;
+  --bg3:#ebddd3;
+  --surface:#fbf8f5;
+  --surface2:#f7efea;
+  --teal:#2563eb;
+  --teal-dim:#1d4ed8;
+  --teal-glow:rgba(37,99,235,0.08);
+  --amber:#f59e0b;
+  --amber-glow:rgba(245,158,11,0.10);
+  --white:#2c2018;
+  --offwhite:#332419;
+  --text:#6e5a4e;
+  --muted:#a9938a;
+  --border:rgba(60,40,28,0.12);
+  --border2:rgba(37,99,235,0.25);
+}
+ 
+/* ---------- STEP 2 — light-theme hardcoded-hex overrides ---------- */
+[data-theme="light"] #site-header{background:rgba(251,248,245,0.95)}
+[data-theme="light"] .hero-bg{background:linear-gradient(120deg,#fdf8f5 0%,#f7efea 50%,#f2e3da 100%)}
+[data-theme="light"] .stats-band{background:rgba(251,248,245,0.92)}
+[data-theme="light"] .card-photo-section{background:linear-gradient(160deg,#fbf3ec 0%,#f2e0d4 100%)}
+[data-theme="light"] .photo-ring-inner{background:#f2e0d4}
+[data-theme="light"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="light"] .quote-block{background:linear-gradient(135deg,rgba(37,99,235,0.05) 0%,rgba(245,158,11,0.04) 100%);border-color:rgba(37,99,235,0.18)}
+ 
+/* ---------- STEP 3 — dark theme palette ---------- */
+[data-theme="dark"]{
+  --bg:#0a0a0f;
+  --bg2:#0f0f18;
+  --bg3:#141420;
+  --surface:#1a1a2e;
+  --surface2:#1f1f35;
+  --teal:#00d4b8;
+  --teal-dim:#00a896;
+  --teal-glow:rgba(0,212,184,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --white:#ffffff;
+  --offwhite:#e8eaf0;
+  --text:#b8bcd0;
+  --muted:#6b7094;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(0,212,184,0.2);
+}
+ 
+/* ---------- STEP 4 — dark-theme hardcoded-hex overrides ---------- */
+[data-theme="dark"] body::before{background-image:linear-gradient(rgba(0,212,184,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,0.04) 1px,transparent 1px)}
+[data-theme="dark"] #site-header{background:rgba(10,10,15,0.92)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(120deg,#0a0a0f 0%,#0f0f18 50%,#0d1a2e 100%)}
+[data-theme="dark"] .hero-bg::before{background-image:radial-gradient(circle,rgba(0,212,184,0.08) 1px,transparent 1px)}
+[data-theme="dark"] .hero-bg::after{background:linear-gradient(135deg,transparent 40%,rgba(0,212,184,0.05) 40%)}
+[data-theme="dark"] .hero-glow{background:radial-gradient(circle,rgba(0,212,184,0.14) 0%,transparent 65%)}
+[data-theme="dark"] .hero-glow2{background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%)}
+[data-theme="dark"] .stats-band{background:rgba(15,15,24,0.92)}
+[data-theme="dark"] .card-photo-section{background:linear-gradient(160deg,#13131f 0%,#0d1a2e 100%)}
+[data-theme="dark"] .card-photo-section::before{background-image:radial-gradient(circle,rgba(0,212,184,0.10) 1px,transparent 1px)}
+[data-theme="dark"] .card-photo-section::after{border-color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .photo-ring-inner{background:#13131f}
+[data-theme="dark"] .ceo-photo{filter:brightness(.82) saturate(1.05)}
+[data-theme="dark"] .ceo-photo-placeholder{background:var(--bg3)}
+[data-theme="dark"] .quote-block{background:linear-gradient(135deg,rgba(0,212,184,0.08) 0%,rgba(245,166,35,0.05) 100%);border-color:rgba(0,212,184,0.22)}
+[data-theme="dark"] .quote-block::before{color:rgba(0,212,184,0.10)}
+[data-theme="dark"] .value-card:hover{background:var(--surface2)}
+[data-theme="dark"] .social-icon{background:var(--bg2)}
+[data-theme="dark"] .social-icon:hover{background:var(--teal-glow);border-color:var(--teal);color:var(--teal)}
+[data-theme="dark"] .site-footer{background:#06060a}
+[data-theme="dark"] .footer-brand span{color:#8b95b2}
+[data-theme="dark"] .page-hero h1{color:#000000}
+[data-theme="dark"] .cs-card-num{color:rgba(0,212,184,0.18)}
+[data-theme="dark"] .cs-d-label{color:#ffffff}
+[data-theme="dark"] .rb-title{color:#000000}
+/* ---------- STEP 5 — theme toggle switch ---------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;
+  width:54px;height:28px;border-radius:30px;
+  background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;padding:0;flex-shrink:0;margin-left:10px;
+  transition:background-color .3s ease,border-color .3s ease;
+}
+.theme-toggle:hover{border-color:var(--border2)}
+.theme-toggle .tt-track-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);transition:opacity .25s ease}
+.theme-toggle .tt-track-icon.ti-sun{left:7px}
+.theme-toggle .tt-track-icon.ti-moon{right:7px}
+.theme-toggle .tt-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease;
+  z-index:1;
+}
+[data-theme="dark"] .theme-toggle{background:var(--teal)}
+[data-theme="dark"] .theme-toggle .tt-thumb{transform:translateX(26px);color:var(--teal)}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-sun{opacity:0}
+[data-theme="light"] .theme-toggle .tt-track-icon.ti-moon{opacity:1}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-sun{opacity:1;color:rgba(255,255,255,.85)}
+[data-theme="dark"] .theme-toggle .tt-track-icon.ti-moon{opacity:0}
+ 
+/* ---------- STEP 6 — smooth transitions ---------- */
+body,#site-header,.hero-bg,.stats-band,.profile-card,.card-photo-section,
+.value-card,.quote-block,.site-footer,.social-icon{
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--offwhite);font-family:'Nunito Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(37,99,235,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.04) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 30s linear infinite}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:60px 60px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glowPulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ── HEADER ── */
+#site-header{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(26,31,54,0.08)}
+.hdr{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:12px}
+.logo-img{height:38px;width:auto;object-fit:contain}
+.logo-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-decoration:none}
+.logo-text:hover{color:var(--teal)}
+.hdot{width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.hnav{margin-left:auto;display:flex;align-items:center;gap:4px;list-style:none}
+.hnav a{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all .2s;white-space:nowrap}
+.hnav a:hover,.hnav a.active{color:var(--teal);background:var(--teal-glow)}
+.hnav .ncta a{color:var(--teal);border:1.5px solid var(--border2)}
+.mob-toggle{display:none;margin-left:auto;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer;min-width:32px;min-height:32px;display:none;align-items:center;justify-content:center}
+.mob-nav{display:none;position:fixed;top:68px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:999;padding:16px 24px 20px;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(26,31,54,0.08)}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:10px 14px;border-radius:8px;transition:all .2s}
+.mob-nav a:hover{background:var(--teal-glow);color:var(--teal)}
+@media(max-width:900px){.hnav{display:none}.mob-toggle{display:flex}#theme-toggle{display:none!important;}}
+
+/* ── PAGE HERO ── */
+.page-hero{position:relative;margin-top:68px;padding:80px 32px 72px;overflow:hidden;z-index:1;border-bottom:3px solid rgba(37,99,235,0.18)}
+.page-hero-bg{position:absolute;inset:0;background:linear-gradient(125deg,#eef4ff 0%,#f5f7fa 45%,#e8f0fe 100%);z-index:0}
+.page-hero-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(37,99,235,0.06) 1px,transparent 1px);background-size:40px 40px}
+.ph-glow{position:absolute;top:-120px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,0.09) 0%,transparent 65%);pointer-events:none;animation:glowPulse 6s ease-in-out infinite}
+.page-hero-inner{position:relative;z-index:2;max-width:1280px;margin:0 auto;text-align:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:18px;opacity:0;animation:fadeUp .5s .1s ease forwards}
+.ph-eyebrow::before,.ph-eyebrow::after{content:'';width:22px;height:1.5px;background:var(--teal)}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:20px;opacity:0;animation:fadeUp .6s .2s ease forwards}
+.page-hero h1 em{font-style:normal;color:var(--teal)}
+.page-hero p{font-size:16px;color:var(--text);line-height:1.85;max-width:620px;margin:0 auto 36px;opacity:0;animation:fadeUp .6s .3s ease forwards}
+.ph-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .4s ease forwards}
+.ph-stat{text-align:center}
+.ph-stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--teal);line-height:1}
+.ph-stat-l{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ── FILTER BAR ── */
+.filter-bar{position:relative;z-index:2;background:var(--surface);border-top:3px solid rgba(37,99,235,0.15);border-bottom:2px solid var(--border);padding:18px 32px}
+.filter-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+.filter-btn{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ── MAIN WRAP ── */
+.cs-wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:56px 32px 80px}
+
+/* ── CARD GRID ── */
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.cs-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cs-grid{grid-template-columns:1fr}}
+
+/* ── CASE STUDY CARD V2 ── */
+.cs-card-v2{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .22s,transform .2s,box-shadow .22s;box-shadow:0 2px 10px rgba(26,31,54,0.05);opacity:0;animation:fadeUp .55s ease forwards}
+.cs-card-v2:nth-child(1){animation-delay:.05s}
+.cs-card-v2:nth-child(2){animation-delay:.11s}
+.cs-card-v2:nth-child(3){animation-delay:.17s}
+.cs-card-v2:nth-child(4){animation-delay:.23s}
+.cs-card-v2:nth-child(5){animation-delay:.29s}
+.cs-card-v2:hover{border-color:rgba(37,99,235,0.35);transform:translateY(-3px);box-shadow:0 14px 44px rgba(37,99,235,0.11)}
+.cs-card-v2.open{border-color:var(--teal);border-width:1.5px;transform:translateY(0)}
+
+.cs-accent-bar{height:4px;width:100%}
+.cs-card-content{padding:12px 10px 12px}
+.cs-cat-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.cs-card-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;color:rgba(37,99,235,0.10);line-height:1;margin-bottom:2px}
+.cs-card-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:800;color:var(--white);line-height:1.3;margin-bottom:6px}
+.cs-card-client{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:5px}
+.cs-card-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cs-card-chip{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;background:var(--teal-glow);border:1px solid var(--border2);color:var(--teal);border-radius:20px;padding:3px 10px}
+.cs-card-cta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.cs-cta-txt{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--teal)}
+.cs-caret{font-size:18px;color:var(--teal);transition:transform .28s;line-height:1}
+.cs-card-v2.open .cs-caret{transform:rotate(180deg)}
+
+/* ── DRAWER ── */
+.cs-drawer{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.4,0,.2,1)}
+.cs-drawer.open{max-height:560px}
+.cs-drawer-inner{border-top:1px solid var(--border);padding:28px 22px 24px;background:var(--bg2);max-height:560px;overflow-y:auto}
+.cs-drawer-inner::-webkit-scrollbar{width:6px}
+.cs-drawer-inner::-webkit-scrollbar-track{background:transparent}
+.cs-drawer-inner::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.cs-drawer-inner::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+.cs-d-section{margin-bottom:18px}
+.cs-d-label{font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#1a1a1a;margin-bottom:8px}
+.cs-d-text{font-size:14px;color:var(--text);line-height:1.8}
+.cs-d-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.cs-d-list li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--text);line-height:1.6}
+.cs-d-list li i{color:var(--teal);font-size:12px;margin-top:3px;flex-shrink:0}
+.cs-d-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs-d-rbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:border-color .2s}
+.cs-d-rbox:hover{border-color:var(--border2)}
+.cs-d-rnum{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;color:var(--teal);line-height:1;margin-bottom:3px}
+.cs-d-rlbl{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.cs-d-pills{display:flex;flex-wrap:wrap;gap:7px}
+.cs-d-pill{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);color:var(--text);background:var(--surface);transition:all .2s}
+.cs-d-pill:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-glow)}
+.cs-card-v2.hidden{display:none}
+
+/* ── RESULTS BAND ── */
+.results-band{position:relative;z-index:2;background:linear-gradient(135deg,#eef4ff 0%,#e8f0fe 50%,#eef4ff 100%);border-top:3px solid rgba(37,99,235,0.22);border-bottom:3px solid rgba(37,99,235,0.15);padding:56px 32px}
+.rb-inner{max-width:1280px;margin:0 auto}
+.rb-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--white);text-align:center;margin-bottom:8px}
+.rb-title em{font-style:normal;color:var(--teal)}
+.rb-sub{text-align:center;font-size:15px;color:var(--text);margin-bottom:40px}
+.rb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+@media(max-width:900px){.rb-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.rb-grid{grid-template-columns:repeat(2,1fr)}}
+.rb-box{background:rgba(255,255,255,0.85);border:1px solid rgba(37,99,235,0.15);border-radius:14px;padding:24px 16px;text-align:center;transition:all .3s;box-shadow:0 2px 10px rgba(26,31,54,0.06)}
+.rb-box:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(37,99,235,0.14);border-color:rgba(37,99,235,0.35)}
+.rb-icon{width:46px;height:46px;border-radius:12px;background:var(--teal-glow);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:20px;margin:0 auto 12px}
+.rb-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--white);line-height:1;margin-bottom:4px}
+.rb-lbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── CTA BAND ── */
+.cta-band{position:relative;z-index:2;padding:72px 32px;background:var(--surface);border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--amber)) 1}
+.cta-inner{max-width:680px;margin:0 auto;text-align:center}
+.cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:var(--white);margin-bottom:14px}
+.cta-inner h2 em{font-style:normal;color:var(--teal)}
+.cta-inner p{font-size:15px;color:var(--text);line-height:1.8;margin-bottom:32px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:9px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#ffffff;background:linear-gradient(135deg,var(--teal),var(--teal-dim));padding:15px 32px;border-radius:9px;text-decoration:none;transition:all .3s}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(37,99,235,0.35);color:#ffffff}
+.btn-o{display:inline-flex;align-items:center;gap:9px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);background:transparent;border:1.5px solid rgba(26,31,54,0.18);padding:15px 32px;border-radius:9px;text-decoration:none;transition:all .25s}
+.btn-o:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-glow)}
+
+/* ── FOOTER ── */
+.site-footer{position:relative;z-index:2;background:#1a1f36}
+.footer-top{max-width:1280px;margin:0 auto;padding:56px 32px 48px;display:grid;grid-template-columns:2fr 1.2fr 1.5fr;gap:48px}
+.fbrand{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--amber);margin-bottom:14px}
+.flogo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.flogo img{height:32px}
+.fdesc{font-size:14px;color:#8b95b2;line-height:1.8;font-weight:300}
+.fcol-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.fsub-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+.faddr{font-size:13.5px;color:#8b95b2;line-height:1.9;font-weight:300;margin-bottom:18px}
+.fhq-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:20px;padding:4px 12px;margin-bottom:10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f59e0b}
+.fsocs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fsoc{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#8b95b2;font-size:16px;text-decoration:none;transition:all .22s}
+.fsoc:hover{background:rgba(37,99,235,0.2);border-color:rgba(37,99,235,0.4);color:#93c5fd;transform:translateY(-2px)}
+.fcontact{font-size:13.5px;color:#8b95b2;line-height:1.9;font-weight:300}
+.fcontact a{color:#8b95b2;text-decoration:none}
+.fcontact a:hover{color:#93c5fd}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding:20px 32px;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fcopy{font-size:13px;color:#6b7094}
+.fcopy a{color:#93c5fd;text-decoration:none}
+.floc{font-family:'Syne',sans-serif;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7094}
+.footer-links{display:flex;gap:16px;margin-top:4px}
+.footer-links a{font-size:12px;color:#6b7094;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#93c5fd}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:560px){
+  .footer-top{grid-template-columns:1fr;padding:36px 20px 28px}
+  .footer-bottom{flex-direction:column;text-align:center;padding:16px 20px}
+  .hdr{padding:0 16px}
+  .ph-stats{gap:24px}
+  .cs-wrap{padding:40px 16px 60px}
+  .filter-bar{padding:14px 16px}
+}
+  
+.mob-theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-top:6px;border-top:1px solid var(--border);}
+.mob-theme-row span{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--text);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="hdr">
+    <img src="assets/img/Logo/ITS-10.png" alt="ITS" class="logo-img"  id="navbar-logo" onerror="this.style.display='none'">
+    <a href="index.html" class="logo-text">Ilan Tech Solutions</a>
+    <!-- <div class="hdot"></div> -->
+    <ul class="hnav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="case-studies.html" class="active">Case Studies</a></li>
+      <li><a href="index.html#timeline">Timeline</a></li>
+      <li><a href="index.html#team">Team</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li class="ncta"><a href="http://aruvi.ilantechsolutions.com/pages/aruvi_login.php" target="_blank">Apply Now <i class="bi bi-arrow-up-right"></i></a></li>
+    </ul>
+   <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+  <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+  <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+  <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+</button>
+  <button class="mob-toggle" id="mob-toggle" aria-label="Toggle menu">
+        <i class="bi bi-list" id="mob-icon"></i>
+      </button>
+  </div>
+</header>
+
+<nav class="mob-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#services">Services</a>
+  <a href="case-studies.html">Case Studies</a>
+  <a href="index.html#timeline">Timeline</a>
+  <a href="index.html#team">Team</a>
+  <a href="index.html#contact">Contact</a>
+
+  <div class="mob-theme-row">
+    <span>Dark Mode</span>
+    <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark mode" title="Toggle theme">
+      <i class="bi bi-sun-fill tt-track-icon ti-sun"></i>
+      <i class="bi bi-moon-stars-fill tt-track-icon ti-moon"></i>
+      <span class="tt-thumb"><i class="bi bi-circle-fill" style="font-size:6px"></i></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="ph-glow"></div>
+  <div class="page-hero-inner">
+    <div class="ph-eyebrow">Client Success Stories</div>
+    <h1>Driving Results Through<br><em>Technology</em></h1>
+    <p>Real challenges. Practical solutions. Measurable outcomes. Here's how Ilan Tech Solutions partners with organisations to create lasting digital impact.</p>
+    <div class="ph-stats">
+      <div class="ph-stat"><div class="ph-stat-n">100+</div><div class="ph-stat-l">Engagements</div></div>
+      <div class="ph-stat"><div class="ph-stat-n">500+</div><div class="ph-stat-l">Consultants Placed</div></div>
+      <div class="ph-stat"><div class="ph-stat-n">95%</div><div class="ph-stat-l">Client Retention</div></div>
+      <div class="ph-stat"><div class="ph-stat-n">18+</div><div class="ph-stat-l">Happy Clients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Filter by</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="oracle">Oracle</button>
+    <button class="filter-btn" data-filter="digital">Digital Transformation</button>
+  </div>
+</div>
+
+<!-- CASE STUDIES GRID -->
+<div class="cs-wrap">
+  <div class="cs-grid" id="cs-grid">
+
+    <!-- CARD 1 — Employee Communication Automation System -->
+    <div class="cs-card-v2" data-category="digital">
+      <div class="cs-accent-bar" style="background:linear-gradient(90deg,#2563eb,#f59e0b)"></div>
+      <div class="cs-card-content">
+        <span class="cs-cat-badge" style="background:rgba(37,99,235,0.08);color:#1d4ed8;border:1px solid rgba(37,99,235,0.25)">
+          <i class="bi bi-envelope-paper-fill" style="font-size:10px"></i> HR Automation
+        </span>
+        <div class="cs-card-num">01</div>
+        <div class="cs-card-title">Employee Communication Automation System</div>
+        <div class="cs-card-client"><i class="bi bi-building" style="font-size:11px"></i> Internal HR Operations</div>
+        <div class="cs-card-chips">
+          <span class="cs-card-chip">Zero manual HR emails</span>
+          <span class="cs-card-chip">100% scheduled delivery</span>
+        </div>
+        <div class="cs-card-cta">
+          <span class="cs-cta-txt">View case study</span>
+          <span class="cs-caret"><i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <div class="cs-drawer">
+        <div class="cs-drawer-inner">
+          <div class="cs-d-section">
+            <div class="cs-d-label">Challenge</div>
+            <p class="cs-d-text">HR teams were manually preparing and sending birthday wishes, work anniversary greetings, holiday notifications, and event announcements — a time-consuming process prone to missed dates .</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Solution</div>
+            <p class="cs-d-text">Built a Python-based automation system that connects to employee data sources, generates personalised email content through reusable HTML templates, and runs on scheduled Cron Jobs to deliver timely, consistent communications without manual intervention. Key deliverables included automated birthday and work anniversary greetings, organisation-wide holiday and event notifications, dynamic email generation using reusable HTML templates, scheduled execution with Cron Jobs, and logging and error-handling to monitor email status and failures.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Business Impact</div>
+            <p class="cs-d-text">By removing manual effort from routine HR communications, the automation freed the HR team to focus on higher-value work, ensured no employee milestone or organisational announcement was ever missed, and delivered a more consistent, professional communication experience that strengthened employee engagement.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Results Delivered</div>
+            <div class="cs-d-results">
+              <div class="cs-d-rbox"><div class="cs-d-rnum">✓</div><div class="cs-d-rlbl">Manual HR Emails Eliminated</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↓</div><div class="cs-d-rlbl">Missed Communications</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">Employee Engagement</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">Operational Efficiency</div></div>
+            </div>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Technologies Used</div>
+            <div class="cs-d-pills">
+              <span class="cs-d-pill"><i class="bi bi-filetype-py" style="font-size:10px;color:var(--teal);margin-right:4px"></i>Python</span>
+              <span class="cs-d-pill">SMTP</span>
+              <span class="cs-d-pill">MySQL</span>
+              <span class="cs-d-pill">Pandas</span>
+              <span class="cs-d-pill">Cron Jobs</span>
+              <span class="cs-d-pill">HTML Email Templates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Aruvi HRMS -->
+    <div class="cs-card-v2" data-category="digital">
+      <div class="cs-accent-bar" style="background:linear-gradient(90deg,#f59e0b,#2563eb)"></div>
+      <div class="cs-card-content">
+        <span class="cs-cat-badge" style="background:rgba(245,158,11,0.10);color:#92400e;border:1px solid rgba(245,158,11,0.30)">
+          <i class="bi bi-people-fill" style="font-size:10px"></i> HR Tech
+        </span>
+        <div class="cs-card-num">02</div>
+        <div class="cs-card-title">Aruvi HRMS</div>
+        <div class="cs-card-client"><i class="bi bi-building" style="font-size:11px"></i> Internal HR &amp; Operations Platform</div>
+        <div class="cs-card-chips">
+          <span class="cs-card-chip">100+ employees managed</span>
+          <span class="cs-card-chip">90% fewer manual HR tasks</span>
+        </div>
+        <div class="cs-card-cta">
+          <span class="cs-cta-txt">View case study</span>
+          <span class="cs-caret"><i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <div class="cs-drawer">
+        <div class="cs-drawer-inner">
+          <div class="cs-d-section">
+            <div class="cs-d-label">Challenge</div>
+            <p class="cs-d-text">Growing organisations struggled to manage their workforce efficiently — juggling employee records, attendance tracking, leave approvals, project allocations, asset management, and client accounts across disconnected spreadsheets and manual processes. HR teams and managers were spending excessive time on administrative tasks, leading to data inconsistencies, delayed approvals, and poor visibility into organisational operations.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Solution</div>
+            <p class="cs-d-text">Built Aruvi HRMS — a comprehensive, web-based Human Resource Management System that centralises all HR, project, finance, and asset operations into a single platform, with role-based access for employees, HR managers, and administrators, real-time dashboards, automated workflows, and structured data management backed by a MySQL database. The platform covers employee and attendance management, leave/WFH/permission workflows, timesheet and OT tracking, recruitment pipeline, project and client management, an accounts module (estimates, POs, invoices, GST, TDS), asset management, announcements and notifications, role-based access control, and centralised master configuration.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Business Impact</div>
+            <p class="cs-d-text">Aruvi HRMS gave the organisation a single, reliable source of truth for its workforce and operations, replacing scattered spreadsheets with structured, auditable workflows. This significantly cut manual administrative effort, sped up approvals, improved data accuracy, and gave leadership far greater visibility into projects, resources, and finances.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Results Delivered</div>
+            <div class="cs-d-results">
+              <div class="cs-d-rbox"><div class="cs-d-rnum">100+</div><div class="cs-d-rlbl">Employees Managed</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">20+</div><div class="cs-d-rlbl">Business Modules</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">90%</div><div class="cs-d-rlbl">Reduction in Manual HR Tasks</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">100%</div><div class="cs-d-rlbl">Paperless Approvals</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">✓</div><div class="cs-d-rlbl">Single Source of Truth for Employee Data</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">Project &amp; Resource Accountability</div></div>
+            </div>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Technologies Used</div>
+            <div class="cs-d-pills">
+              <span class="cs-d-pill"><i class="bi bi-filetype-php" style="font-size:10px;color:var(--teal);margin-right:4px"></i>PHP</span>
+              <span class="cs-d-pill">MySQL</span>
+              <span class="cs-d-pill">Bootstrap 5</span>
+              <span class="cs-d-pill">Role-Based Auth</span>
+              <span class="cs-d-pill">HTML/CSS</span>
+              <span class="cs-d-pill">JavaScript</span>
+              <span class="cs-d-pill">WAMP / Apache</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Oracle EBS Environment Recovery Through Profile Option Configuration Analysis -->
+    <div class="cs-card-v2" data-category="oracle">
+      <div class="cs-accent-bar" style="background:linear-gradient(90deg,#2563eb,#1D9E75)"></div>
+      <div class="cs-card-content">
+        <span class="cs-cat-badge" style="background:rgba(29,158,117,0.10);color:#085041;border:1px solid rgba(29,158,117,0.28)">
+          <i class="bi bi-shield-fill-check" style="font-size:10px"></i> EBS Production Support
+        </span>
+        <div class="cs-card-num">03</div>
+        <div class="cs-card-title">Oracle EBS Environment Recovery Through Profile Option</div>
+        <div class="cs-card-client"><i class="bi bi-building" style="font-size:11px"></i> Oracle EBS Migration Engagement</div>
+        <div class="cs-card-chips">
+          <span class="cs-card-chip">Critical outage resolved</span>
+          <span class="cs-card-chip">Minimal downtime</span>
+        </div>
+        <div class="cs-card-cta">
+          <span class="cs-cta-txt">View case study</span>
+          <span class="cs-caret"><i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <div class="cs-drawer">
+        <div class="cs-drawer-inner">
+          <div class="cs-d-section">
+            <div class="cs-d-label">Challenge</div>
+            <p class="cs-d-text">During an Oracle EBS migration activity, an incorrect FNDLOAD LDT deployment resulted in standard system profile options being migrated to the target instance. Since these profile options controlled critical application configurations such as Login URL and application directory paths, the environment became inaccessible after deployment.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Solution</div>
+            <p class="cs-d-text">The issue was analysed in collaboration with the DBA team, and an Oracle standard concurrent program was executed to restore the majority of the default system profile options. A detailed comparison of profile option values between the affected environment and a healthy reference instance was then performed to identify the remaining inconsistencies, revealing that a few critical profile options were still referencing incorrect application paths and URLs. These configuration differences were documented, validated, and shared with the client infrastructure team for manual correction, after which the Oracle EBS instance was successfully restored and validated.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Business Impact</div>
+            <ul class="cs-d-list">
+              <li><i class="bi bi-check-circle-fill"></i> Restored a critical Oracle EBS environment with minimal downtime</li>
+              <li><i class="bi bi-check-circle-fill"></i> Prevented further deployment issues by identifying the root cause of incorrect profile option migration</li>
+              <li><i class="bi bi-check-circle-fill"></i> Improved deployment validation practices for FNDLOAD migrations involving system profile options</li>
+              <li><i class="bi bi-check-circle-fill"></i> Enhanced collaboration between Development, DBA, and Client Infrastructure teams during production support activities</li>
+              <li><i class="bi bi-check-circle-fill"></i> Strengthened understanding of Oracle EBS system profile dependencies and environment management best practices</li>
+            </ul>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Results Delivered</div>
+            <div class="cs-d-results">
+              <div class="cs-d-rbox"><div class="cs-d-rnum">✓</div><div class="cs-d-rlbl">Critical Environment Restored</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↓</div><div class="cs-d-rlbl">Downtime</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">Deployment Validation Practices</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">Cross-Team Collaboration</div></div>
+            </div>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Technologies Used</div>
+            <div class="cs-d-pills">
+              <span class="cs-d-pill">Oracle EBS R12</span>
+              <span class="cs-d-pill">FNDLOAD (LDT)</span>
+              <span class="cs-d-pill">System Profile Options</span>
+              <span class="cs-d-pill">Concurrent Manager</span>
+              <span class="cs-d-pill">SQL</span>
+              <span class="cs-d-pill">Oracle Applications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 — Oracle OAF Development Under Infrastructure Constraints -->
+    <div class="cs-card-v2" data-category="oracle">
+      <div class="cs-accent-bar" style="background:linear-gradient(90deg,#7F77DD,#2563eb)"></div>
+      <div class="cs-card-content">
+        <span class="cs-cat-badge" style="background:rgba(127,119,221,0.10);color:#3C3489;border:1px solid rgba(127,119,221,0.30)">
+          <i class="bi bi-code-slash" style="font-size:10px"></i> OAF Development
+        </span>
+        <div class="cs-card-num">04</div>
+        <div class="cs-card-title">Oracle OAF Development Under Infrastructure Constraints</div>
+        <div class="cs-card-client"><i class="bi bi-building" style="font-size:11px"></i> Banking Client</div>
+        <div class="cs-card-chips">
+          <span class="cs-card-chip">Zero infra changes needed</span>
+          <span class="cs-card-chip">No post-go-live issues</span>
+        </div>
+        <div class="cs-card-cta">
+          <span class="cs-cta-txt">View case study</span>
+          <span class="cs-caret"><i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <div class="cs-drawer">
+        <div class="cs-drawer-inner">
+          <div class="cs-d-section">
+            <div class="cs-d-label">Challenge</div>
+            <p class="cs-d-text">A banking client required a custom Oracle Application Framework (OAF) solution to manage Chart of Accounts (COA) Segment Value Creation with a multi-level approval workflow, including 5–6 custom OAF pages, role-based access, Oracle Workflow integration, and a full audit trail. Due to the bank's strict security policies, developers were not permitted to install or configure essential Oracle development tools such as JDeveloper and Oracle Reports Builder on the client's Virtual Desktop Infrastructure (VDI), making it impossible to develop OAF components directly in the client's environment. A conventional fix — creating a new custom application top in the internal development instance to match the client's custom top — would have required multiple approvals and DBA intervention, adding lead time to a project already under business escalation.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Solution</div>
+            <p class="cs-d-text">Instead of waiting for infrastructure approvals, the entire Oracle OAF application — including COA segment value management, a multi-level approval workflow, and Oracle Workflow integration — was developed in the internal development environment using the existing custom application top. A proof of concept was first created by developing a sample OAF page. After successful development, all Oracle OAF artifacts — page XML files, controller classes, Application Modules, View Objects, Entity Objects, Java package structure, XML references, configuration files, and workflow-related components — were carefully refactored to match the client's custom application structure, then compiled, migrated, and deployed into the client's Oracle EBS instance. The POC was validated without requiring any infrastructure changes, and the same approach was then adopted for the complete solution, including all custom pages, workflow processes, and supporting components.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Business Impact</div>
+            <p class="cs-d-text">By adopting an innovative deployment strategy, the project was delivered within the revised timeline despite significant infrastructure limitations. The solution avoided weeks of approval delays, ensured uninterrupted development, and provided the client with a stable Oracle OAF application that is now running successfully in production.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Results Delivered</div>
+            <div class="cs-d-results">
+              <div class="cs-d-rbox"><div class="cs-d-rnum">✓</div><div class="cs-d-rlbl">Delivered Despite Infra Restrictions</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↓</div><div class="cs-d-rlbl">Approval &amp; Lead Time</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">✓</div><div class="cs-d-rlbl">No Post-Go-Live Issues</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↓</div><div class="cs-d-rlbl">Client Infrastructure Dependency</div></div>
+            </div>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Technologies Used</div>
+            <div class="cs-d-pills">
+              <span class="cs-d-pill">Oracle EBS R12</span>
+              <span class="cs-d-pill">Oracle OAF</span>
+              <span class="cs-d-pill">JDeveloper</span>
+              <span class="cs-d-pill">Oracle Workflow</span>
+              <span class="cs-d-pill">Java</span>
+              <span class="cs-d-pill">XML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 — Oracle EBS Performance Optimization & Support -->
+    <div class="cs-card-v2" data-category="oracle">
+      <div class="cs-accent-bar" style="background:linear-gradient(90deg,#1D9E75,#f59e0b)"></div>
+      <div class="cs-card-content">
+        <span class="cs-cat-badge" style="background:rgba(37,99,235,0.08);color:#1d4ed8;border:1px solid rgba(37,99,235,0.25)">
+          <i class="bi bi-headset" style="font-size:10px"></i> EBS Support
+        </span>
+        <div class="cs-card-num">05</div>
+        <div class="cs-card-title">Oracle EBS Performance Optimization &amp; Support</div>
+        <div class="cs-card-client"><i class="bi bi-building" style="font-size:11px"></i> Large Retail Enterprise</div>
+        <div class="cs-card-chips">
+          <span class="cs-card-chip">99.5% system availability</span>
+          <span class="cs-card-chip">40% faster issue resolution</span>
+        </div>
+        <div class="cs-card-cta">
+          <span class="cs-cta-txt">View case study</span>
+          <span class="cs-caret"><i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+      <div class="cs-drawer">
+        <div class="cs-drawer-inner">
+          <div class="cs-d-section">
+            <div class="cs-d-label">Challenge</div>
+            <p class="cs-d-text">Frequent application performance issues, slow concurrent programs, and delayed technical support affected business operations and user productivity.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Solution</div>
+            <p class="cs-d-text">Provided dedicated Oracle EBS technical support, optimised SQL and PL/SQL queries, tuned concurrent programs, enhanced workflows, resolved production issues, and improved system performance through proactive monitoring and preventive maintenance.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Business Impact</div>
+            <p class="cs-d-text">Faster, more reliable system performance minimised operational disruption for the retail enterprise, kept concurrent processing and reporting running smoothly during peak periods, and freed the client's own team to focus on the business rather than firefighting technical issues.</p>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Results Delivered</div>
+            <div class="cs-d-results">
+              <div class="cs-d-rbox"><div class="cs-d-rnum">99.5%</div><div class="cs-d-rlbl">System Availability</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">40%</div><div class="cs-d-rlbl">Faster Issue Resolution</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↓</div><div class="cs-d-rlbl">System Downtime</div></div>
+              <div class="cs-d-rbox"><div class="cs-d-rnum">↑</div><div class="cs-d-rlbl">End-User Productivity</div></div>
+            </div>
+          </div>
+          <div class="cs-d-section">
+            <div class="cs-d-label">Technologies Used</div>
+            <div class="cs-d-pills">
+              <span class="cs-d-pill">Oracle EBS R12</span>
+              <span class="cs-d-pill">SQL</span>
+              <span class="cs-d-pill">PL/SQL</span>
+              <span class="cs-d-pill">Oracle Forms</span>
+              <span class="cs-d-pill">Oracle Reports</span>
+              <span class="cs-d-pill">XML Publisher</span>
+              <span class="cs-d-pill">Shell Scripting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cs-grid -->
+</div><!-- /cs-wrap -->
+
+<!-- AGGREGATE RESULTS -->
+<div class="results-band">
+  <div class="rb-inner">
+    <h2 class="rb-title">Results Delivered <em>Across All Engagements</em></h2>
+    <p class="rb-sub">Numbers that reflect the trust our clients place in us.</p>
+    <div class="rb-grid">
+      <div class="rb-box">
+        <div class="rb-icon"><i class="bi bi-folder-check"></i></div>
+        <div class="rb-num">100+</div>
+        <div class="rb-lbl">Successful Projects</div>
+      </div>
+      <div class="rb-box">
+        <div class="rb-icon"><i class="bi bi-person-check-fill"></i></div>
+        <div class="rb-num">500+</div>
+        <div class="rb-lbl">Professionals Placed</div>
+      </div>
+      <div class="rb-box">
+        <div class="rb-icon"><i class="bi bi-arrow-repeat"></i></div>
+        <div class="rb-num">95%</div>
+        <div class="rb-lbl">Client Retention Rate</div>
+      </div>
+      <div class="rb-box">
+        <div class="rb-icon"><i class="bi bi-headset"></i></div>
+        <div class="rb-num">24/7</div>
+        <div class="rb-lbl">Support Capability</div>
+      </div>
+      <div class="rb-box">
+        <div class="rb-icon"><i class="bi bi-globe2"></i></div>
+        <div class="rb-num">Global</div>
+        <div class="rb-lbl">Delivery Model</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <h2>Ready to Be Our Next <em>Success Story?</em></h2>
+    <p>Tell us your challenge. Our team will get back to you with a practical, tailored approach — no jargon, no fluff.</p>
+    <div class="cta-btns">
+      <a href="index.html#contact" class="btn-p"><i class="bi bi-envelope-fill"></i> Start a Conversation</a>
+      <a href="assets/img/portfolio/ITS - Portfolio.pdf" target="_blank" class="btn-o"><i class="bi bi-file-earmark-arrow-down"></i> Download Portfolio</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="flogo"><img src="assets/img/Logo/ITS-01.png" alt="ITS" onerror="this.style.display='none'"></div>
+      <div class="fbrand">Ilan Tech Solutions Pvt Ltd</div>
+      <p class="fdesc">Since 2022, transforming the digital landscape with innovation and reliability. Oracle EBS, APEX, Fusion, Web Development, and Creative Services.</p>
+    </div>
+    <div>
+      <div class="fcol-title">Offices</div>
+      <div class="fhq-badge"><i class="bi bi-building-fill" style="font-size:10px"></i>&nbsp; Headquarters</div>
+      <div class="fsub-title">Head Office — Theni, Tamil Nadu</div>
+      <div class="faddr">33B, Ambethkar South Street,<br>Allinagaram, <strong style="color:#93c5fd">Theni – 625531</strong><br><strong style="color:#f59e0b">Tamil Nadu, India</strong></div>
+      <div class="fsub-title">Branch Office — Theni</div>
+      <div class="faddr">Veerappa Ayyanar Road,<br>Allinagaram, <strong style="color:#93c5fd">Theni – 625531</strong><br><strong style="color:#f59e0b">Tamil Nadu, India</strong></div>
+    </div>
+    <div>
+      <div class="fcol-title">Connect</div>
+      <div class="fsocs">
+        <a href="https://www.facebook.com/p/Ilan-Tech-Solutions-100088179344975/" class="fsoc" title="Facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+        <a href="https://www.instagram.com/ilantechsolutions/" class="fsoc" title="Instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+        <a href="https://www.youtube.com/channel/UCTPtasENhaX6FBCv5D9AO1w" class="fsoc" title="YouTube" target="_blank"><i class="bx bxl-youtube"></i></a>
+        <a href="https://www.linkedin.com/company/ilantechsolutions/mycompany/" class="fsoc" title="LinkedIn" target="_blank"><i class="bx bxl-linkedin"></i></a>
+        <a href="https://x.com/itsilantech" class="fsoc" title="Twitter" target="_blank"> <i class="bi bi-twitter-x"></i></a>
+        <a href="https://web.whatsapp.com/7094902110" class="fsoc" title="WhatsApp" target="_blank"><i class="bx bxl-whatsapp"></i></a>
+        <a href="https://maps.app.goo.gl/vDx8u32bahEaj3QA6" class="fsoc" title="Location" target="_blank"><i class="bx bxs-map"></i></a>
+      </div>
+      <div class="fcontact">
+        <div>&#128222; +91 4447663601 &nbsp;|&nbsp; +91 7845937740</div>
+        <div>&#9993; <a href="mailto:info@ilantechsolutions.com">info@ilantechsolutions.com</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>
+      <div class="fcopy">&copy; 2026 <a href="index.html">Ilan Tech Solutions Pvt. Ltd.</a> &nbsp;&middot;&nbsp; All Rights Reserved</div>
+      <div class="footer-links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="floc">Theni, Tamil Nadu, India</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mt=document.getElementById('mob-toggle'),mn=document.getElementById('mob-nav'),mi=document.getElementById('mob-icon');
+  mt.addEventListener('click',function(){
+    mn.classList.toggle('open');
+    mi.className=mn.classList.contains('open')?'bi bi-x-lg':'bi bi-list';
+  });
+  mn.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){mn.classList.remove('open');mi.className='bi bi-list';});
+  });
+})();
+
+(function(){
+  var cards=document.querySelectorAll('.cs-card-v2');
+  var openCard=null;
+
+  cards.forEach(function(card){
+    card.addEventListener('click',function(){
+      var drawer=card.querySelector('.cs-drawer');
+      if(openCard&&openCard!==card){
+        openCard.classList.remove('open');
+        openCard.querySelector('.cs-drawer').classList.remove('open');
+      }
+      var isOpen=card.classList.contains('open');
+      card.classList.toggle('open');
+      drawer.classList.toggle('open');
+      openCard=isOpen?null:card;
+      if(!isOpen){
+        setTimeout(function(){
+          card.scrollIntoView({behavior:'smooth',block:'nearest'});
+        },100);
+      }
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      if(openCard){
+        openCard.classList.remove('open');
+        openCard.querySelector('.cs-drawer').classList.remove('open');
+        openCard=null;
+      }
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        if(f==='all'||card.getAttribute('data-category')===f){
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+})();
+   (function(){
+  var navLogo=document.getElementById('navbar-logo');
+  function updateNavLogo(theme){
+    if(!navLogo) return;
+    navLogo.src = theme==='dark' ? 'assets/img/Logo/ITS-01.png' : 'assets/img/Logo/ITS-10.png';
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme',theme);
+    try{ localStorage.setItem('its-theme',theme); }catch(e){}
+    updateNavLogo(theme);
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light';
+  }
+  function toggleTheme(){
+    applyTheme(currentTheme()==='dark' ? 'light' : 'dark');
+  }
+  var btnDesktop=document.getElementById('theme-toggle');
+  var btnMobile=document.getElementById('theme-toggle-mobile');
+  if(btnDesktop) btnDesktop.addEventListener('click',toggleTheme);
+  if(btnMobile) btnMobile.addEventListener('click',toggleTheme);
+  updateNavLogo(currentTheme());
+})();
+</script>
+<!-- <script src="assets/js/cookie-consent.js"></script> -->
+</body>
+</html>

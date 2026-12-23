@@ -1,0 +1,296 @@
+{
+    "employees": [
+        {
+            "id": "ranjith-kumar",
+            "type": "leader",
+            "name": "Ranjith Kumar",
+            "title": "Ilan Tech Solutions Pvt. Ltd.",
+            "roleBadge": "Founder & CEO",
+            "desc": "Visionary leader driving digital innovation from humble beginnings to corporate excellence. People-first, purpose-driven.",
+            "category": "filter-app",
+            "photo": "assets/img/portfolio/7C3A7801.JPG",
+            "active": true
+        },
+        {
+            "id": "sujeetha",
+            "type": "leader",
+            "name": "Sujeetha",
+            "title": "Ilan Tech Solutions Pvt. Ltd.",
+            "roleBadge": "Leadership",
+            "desc": "A core pillar of the leadership team, championing a culture of excellence, collaboration, and continuous growth.",
+            "category": "filter-app",
+            "photo": "assets/img/portfolio/sujeetha2.JPG",
+            "active": true
+        },
+        {
+            "id": "sree-ranjini",
+            "type": "member",
+            "name": "Sree Ranjini",
+            "dept": "Executive",
+            "category": "filter-Executives",
+            "badge": "exec",
+            "photo": "assets/img/portfolio/ranjini-v1.jpg",
+            "active": true
+        },
+        {
+            "id": "sravya",
+            "type": "member",
+            "name": "Sravya",
+            "dept": "Executive",
+            "category": "filter-Executives",
+            "badge": "exec",
+            "photo": "assets/img/portfolio/sra.jpeg",
+            "active": true
+        },
+        {
+            "id": "deeksha",
+            "type": "member",
+            "name": "Deeksha",
+            "dept": "Executive",
+            "category": "filter-Executives",
+            "badge": "exec",
+            "photo": "assets/img/portfolio/deeksha.jpg",
+            "active": true
+        },
+        {
+            "id": "keerthana",
+            "type": "member",
+            "name": "Keerthana",
+            "dept": "Executive",
+            "category": "filter-Executives",
+            "badge": "exec",
+            "photo": "assets/img/portfolio/keerthana.jpg",
+            "active": true
+        },
+        {
+            "id": "lisa",
+            "type": "member",
+            "name": "Lisa Swathi",
+            "dept": "Executive",
+            "category": "filter-Executives",
+            "badge": "exec",
+            "photo": "assets/img/portfolio/Lisa.jpeg",
+            "active": true
+        },
+        {
+            "id": "dinesh",
+            "type": "member",
+            "name": "Dinesh",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Dinesh.jpeg",
+            "active": true
+        },
+        {
+            "id": "jenish",
+            "type": "member",
+            "name": "Jenish",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/jenish.jpeg",
+            "active": true
+        },
+        {
+            "id": "kavin",
+            "type": "member",
+            "name": "Kavin",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/kavin.jpg",
+            "active": true
+        },
+        {
+            "id": "deepa",
+            "type": "member",
+            "name": "Deepa",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Deepa1.jpeg",
+            "active": false
+        },
+        {
+            "id": "karthik",
+            "type": "member",
+            "name": "Karthik",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/karthi-v1.jpg",
+            "active": true
+        },
+        {
+            "id": "kirubananthan",
+            "type": "member",
+            "name": "Kirubananthan",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Kiruba.jpg",
+            "active": true
+        },
+        {
+            "id": "venkat",
+            "type": "member",
+            "name": "Venkat",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Venkat.jpg",
+            "active": true
+        },
+        {
+            "id": "rhea",
+            "type": "member",
+            "name": "Rhea",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/rhea.jpg",
+            "active": true
+        },
+        {
+            "id": "arjun",
+            "type": "member",
+            "name": "Arjun",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/arjun.jpg",
+            "active": true
+        },
+        {
+            "id": "jhafrin",
+            "type": "member",
+            "name": "Jhafrin",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/jharfin-v1.jpg",
+            "active": true
+        },
+        {
+            "id": "dinesh-kumar",
+            "type": "member",
+            "name": "Dinesh Kumar",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/DineshKumar.jpg",
+            "active": true
+        },
+        {
+            "id": "manigandan",
+            "type": "member",
+            "name": "Manigandan",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Manigandan.png",
+            "active": true
+        },
+        {
+            "id": "naresh",
+            "type": "member",
+            "name": "Naresh",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Naresh.jpg",
+            "active": true
+        },
+        {
+            "id": "ragul",
+            "type": "member",
+            "name": "Ragul",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Ragul.JPG",
+            "active": true
+        },
+        {
+            "id": "surjith",
+            "type": "member",
+            "name": "Surjith",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Surjith.jpg",
+            "active": true
+        },
+        {
+            "id": "ramesh",
+            "type": "member",
+            "name": "Ramesh",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Ramesh.jpeg",
+            "active": true
+        },
+        {
+            "id": "sathya",
+            "type": "member",
+            "name": "Sathya",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Sathya.png",
+            "active": true
+        },
+        {
+            "id": "vignesh",
+            "type": "member",
+            "name": "Vignesh",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Vignesh.jpeg",
+            "active": true
+        },
+        {
+            "id": "radhakrishnan",
+            "type": "member",
+            "name": "Radhakrishnan",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Radhakrishnan.jpg",
+            "active": true
+        },
+        {
+            "id": "revathy",
+            "type": "member",
+            "name": "Revathy",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/Revathy.png",
+            "active": true
+        },
+        {
+            "id": "harish",
+            "type": "member",
+            "name": "Harish",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/harish.jpg",
+            "active": true
+        },
+        {
+            "id": "vinoth",
+            "type": "member",
+            "name": "Vinoth",
+            "dept": "Technical",
+            "category": "filter-web",
+            "badge": "tech",
+            "photo": "assets/img/portfolio/vinoth.webp",
+            "active": true
+        }
+    ]
+}
